@@ -22,7 +22,7 @@ public sealed class OriginalBlitzBoardScreen : OriginalInterfaceWidget,ButtonLis
     public Image CurrentBackdrop=>backdrops.Current(app.mWidth>app.mHeight);
     private NativePoint AppSize()=>new(app.mWidth,app.mHeight);
     private OriginalInterfaceButton Control(string name)=>name=="first"?menu:hint;
-    internal static Font NativeFont(uint key)=>Res.Font(Res.MainResourceGlobals.First(entry=>entry.Address==key).Name);
+    internal static Font NativeFont(uint key)=>Res.MobileFont(Res.MainResourceGlobals.First(entry=>entry.Address==key).Name);
     public OriginalBlitzBoardScreen(OriginalInterfaceHost host,OriginalBlitzBoardOverlay overlay,OriginalBlitzLobbyWidget lobby,
         NativeProcessClock clock,NativeBlitzAccountCalls account,BlitzExplosionState explosions,BlitzHudProcessState hud):base(host)
     {

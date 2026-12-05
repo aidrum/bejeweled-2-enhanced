@@ -25,7 +25,7 @@ public sealed partial class CBoardBej3State
             if(swap.Second is {} after&&swap.FirstCurve.GetOutVal()>Math.PI)DrawPieceNative(after,calls,1f-scale);
         }
         float opacity=Float(0x1b4)*Float(0x1b8);
-        for(int i=0;i<GemBatch.Count;i++)if(GemBatch[i].IsFlagSet(3))DrawStarGemNative(GemBatch[i],opacity,c);
+        for(int i=0;i<GemBatch.Count;i++)if(GemBatch[i].IsFlagSet(3)&&calls.VisiblePiece?.Invoke(GemBatch[i])!=false)DrawStarGemNative(GemBatch[i],opacity,c);
         for(int i=0;i<MultiFontGemBatch.Count;i++)DrawMultiplierGemNative(MultiFontGemBatch[i],opacity,c);
         c.Colorize(true);double hide=CurveAt(0x1390).GetOutVal();
         c.Color(new(255,255,255,SignedFloatWord((float)((double)opacity*(1d-hide))*255f)));
@@ -78,6 +78,7 @@ public sealed partial class CBoardBej3State
         for(int i=0;i<GlintingPieces.Count;i++)
         {
             var piece=GlintingPieces[i];
+            if(calls.VisiblePiece?.Invoke(piece)==false)continue;
             for(int facet=0;facet<9;facet++)
             {
                 float value=piece.Float(0x28+facet*4);if(!((double)value>.01d))continue;
@@ -87,7 +88,7 @@ public sealed partial class CBoardBej3State
             }
         }
         GlintingPieces.Clear();
-        for(int i=0;i<GemBatch.Count;i++)if(GemBatch[i].IsFlagSet(1))DrawFlameOverlayNative(GemBatch[i],opacity,calls);
+        for(int i=0;i<GemBatch.Count;i++)if(GemBatch[i].IsFlagSet(1)&&calls.VisiblePiece?.Invoke(GemBatch[i])!=false)DrawFlameOverlayNative(GemBatch[i],opacity,calls);
         c.Pop();
     }
 

@@ -27,10 +27,8 @@ internal static class AndroidArtwork
             var r=sprite.GetProperty("rect");var scale=sprite.GetProperty("scale");
             if(name=="IMAGE_PUZZLE_BUTTON")
             {
-                var classic=Res.IMAGE_MAINMENU_BUTTONS;
-                PuzzleButton=new Image(classic,classic.mS,classic.mT,265,123)
-                {ArtworkOverride=new Image(pages[sprite.GetProperty("page").GetInt32()],r[0].GetInt32(),r[1].GetInt32(),265,123)
-                    {TexelScaleX=scale[0].GetSingle(),TexelScaleY=scale[1].GetSingle()}};
+                PuzzleButton=new Image(pages[sprite.GetProperty("page").GetInt32()],r[0].GetInt32(),r[1].GetInt32(),265,123)
+                {TexelScaleX=scale[0].GetSingle(),TexelScaleY=scale[1].GetSingle()};
                 continue;
             }
             int index=Array.FindIndex(Res.AtlasEntries,e=>e.Name==name);

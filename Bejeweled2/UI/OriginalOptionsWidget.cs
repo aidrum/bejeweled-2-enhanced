@@ -91,17 +91,17 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
         Image image=blitzStyle?Res.IMAGE_BLITZ_OPTION_BUTTON:Res.IMAGE_SMALL_BUTTONS;
         TRect source=blitzStyle?image.GetCelRect(0):new(cell%3*105,cell/3*52,105,52);
         Image ring=blitzStyle?Res.IMAGE_BLITZ_OPTION_BORDER:Res.IMAGE_SMALL_BUTTON_RING;
-        Add(part,part==NativeOptionsPart.Legal?new MoreOptionsButton(id,this,image,source,ring):
+        Add(part,part==NativeOptionsPart.Legal?new MoreOptionsButton(id,this,image,source,ring,blitzStyle):
             new OriginalPodButton(id,this,image,source,ring,label,Res.FONT_BUTTON));
     }
-    private sealed class MoreOptionsButton(int id,ButtonListener listener,Image image,TRect source,Image ring)
+    private sealed class MoreOptionsButton(int id,ButtonListener listener,Image image,TRect source,Image ring,bool fitPortrait)
         :OriginalPodButton(id,listener,image,source,ring,"MORE OPTIONS",Res.FONT_BUTTON)
     {
         protected override void DrawLabel(Graphics g)
         {
-            // Portrait keeps full-size text. The user chose fitted text for
-            // the narrower landscape slot, preserving all button frames.
-            if(mParent.mWidth<=mParent.mHeight){base.DrawLabel(g);return;}
+            // Ordinary portrait keeps full-size text; Blitz's paired pause
+            // buttons need fitting in either orientation.
+            if(!fitPortrait&&mParent.mWidth<=mParent.mHeight){base.DrawLabel(g);return;}
             int width=mFont.StringWidth(mLabel);float scale=Math.Min(1,(geometry.PillFrame.Width-20f)/width);
             if(scale>=1){base.DrawLabel(g);return;}
             float x=geometry.PillFrame.X+(geometry.PillFrame.Width-width*scale)*.5f;
@@ -176,7 +176,7 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
             more.Resize(scores.mX,scores.mY,scores.mWidth,scores.mHeight);
             scores.Resize(moreFrame.mX,moreFrame.mY,moreFrame.mWidth,moreFrame.mHeight);
         }
-        else LayoutBlitzMusic(direction);
+        else LayoutBlitzMusic(state,direction);
         foreach(var widget in mWidgets)
         {
             bool bottom=widget is ButtonWidget||ReferenceEquals(widget,version)&&direction==1;
@@ -184,8 +184,17 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
         }
         if(MoreOptionsOpen)LayoutMoreOptions(direction);
     }
-    private void LayoutBlitzMusic(int direction)
+    private bool IsBlitzRoundOptions(int state)=>blitzStyle&&NativeOptionsScreen.IsBlitz(state,(int)app.SelectedMode);
+    private void LayoutBlitzMusic(int state,int direction)
     {
+        if(IsBlitzRoundOptions(state))
+        {
+            music.SetVisible(true);musicLabel.SetVisible(true);
+            SwapFrames(musicLabel,parts[NativeOptionsPart.SoundLabel]);SwapFrames(music,sound);
+            int shift=20-musicLabel.mY;
+            foreach(var widget in new Widget[]{musicLabel,music,parts[NativeOptionsPart.SoundLabel],sound})
+                widget.Move(widget.mX,widget.mY+shift);
+        }
         // Keep Blitz Music directly under Auto Hint on the native page.
         // Portrait makes room above the unchanged bottom button stack.
         if(direction!=1)
@@ -197,6 +206,12 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
         Image box=Res.IMAGE_BLITZ_CHECK_BOX;int y=hint.mY+40;
         inGameMusic.Resize(hint.mX,y,box.mWidth,box.mHeight);
         inGameMusicLabel.Move(10,y+(box.mHeight-inGameMusicLabel.mHeight)/2);
+    }
+    private static void SwapFrames(Widget first,Widget second)
+    {
+        var frame=new TRect(first.mX,first.mY,first.mWidth,first.mHeight);
+        first.Resize(second.mX,second.mY,second.mWidth,second.mHeight);
+        second.Resize(frame.mX,frame.mY,frame.mWidth,frame.mHeight);
     }
     private void LayoutMoreOptions(int direction)
     {
@@ -249,6 +264,11 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
         }
         if(blitzStyle)NativeBlitzOptionsScreen.Enter(model,state,(int)app.SelectedMode,direction,transitions,(id,d,s,e)=>Extra(id).SlideIn(d,s,e));
         else model.Enter(state,(int)app.SelectedMode,direction,transitions);
+        if(IsBlitzRoundOptions(state))
+        {
+            musicLabel.SlideIn(direction==1?1:2,direction==1?0:.125f,direction==1?.6f:.625f);
+            music.SlideIn(direction==1?0:2,direction==1?0:.125f,direction==1?.6f:.625f);
+        }
         if(blitzStyle)
         {inGameMusicLabel.SlideIn(direction==1?1:2,.035f,direction==1?.6f:.5f);inGameMusic.SlideIn(direction==1?1:2,.035f,direction==1?.6f:.5f);}
         else
@@ -268,6 +288,7 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
         }
         if(blitzStyle)NativeBlitzOptionsScreen.Exit(model,state,(int)app.SelectedMode,transitions,(id,s,e)=>Extra(id).FadeOut(s,e));
         else model.Exit(state,(int)app.SelectedMode,transitions);
+        if(IsBlitzRoundOptions(state)){musicLabel.FadeOut(0,.25f);music.FadeOut(0,.25f);}
         if(blitzStyle){inGameMusicLabel.FadeOut(0,.25f);inGameMusic.FadeOut(0,.25f);}
         else{smartSelectionLabel.FadeOut(0,.25f);smartSelection.FadeOut(0,.25f);}
     }

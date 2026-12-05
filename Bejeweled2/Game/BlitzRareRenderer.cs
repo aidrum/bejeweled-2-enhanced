@@ -12,11 +12,11 @@ internal static class BlitzRareRenderer
     private static Image Rare(string name)=>BlitzRareResources.Image(name);
     private static void Tint(Graphics g,float opacity,int r=255,int green=255,int b=255)
     {g.SetColorizeImages(true);g.SetColor(new Color(r,green,b,(int)Math.Clamp(opacity*255f,0f,255f)));}
-    private static void Sprite(Graphics g,Image image,float x,float y,float sx=1,float sy=1,float angle=0,int frame=0)
+    private static void Sprite(Graphics g,Image image,float x,float y,float sx=1,float sy=1,float angle=0,int frame=0,TRect? source=null)
     {
         float cos=MathF.Cos(angle),sin=MathF.Sin(angle);
         var matrix=new SexyMatrix3{m00=cos*sx,m01=sin*sy,m10=-sin*sx,m11=cos*sy,m22=1};
-        g.DrawImageMatrix(image,matrix,image.GetCelRect(frame),x,y);
+        g.DrawImageMatrix(image,matrix,source??image.GetCelRect(frame),x,y);
     }
     public static void DrawPiece(Graphics g,CBoardBej3State board,CPieceBej3State piece,float opacity)
     {
@@ -43,7 +43,11 @@ internal static class BlitzRareRenderer
     {
         var cat=rare.Catseye;float opacity=board.Float(0x1b8);Tint(g,opacity);g.SetDrawMode(1);
         Sprite(g,Res.IMAGE_BLACK_HOLE_COVER,160,160,cat.MainScale,cat.MainScale,-cat.MainAngle);
-        Sprite(g,Res.IMAGE_BLACK_HOLE,160,160,cat.MainScale,cat.MainScale,cat.MainAngle);
+        // DrawCatsEye0x7b924..0x7b9d0 explicitly selects the first fifth.
+        // The atlas declares one cel for the entire strip, so GetCelRect(0)
+        // would spin all five images as one wide rectangle.
+        Sprite(g,Res.IMAGE_BLACK_HOLE,160,160,cat.MainScale,cat.MainScale,cat.MainAngle,
+            source:new(0,0,Res.IMAGE_BLACK_HOLE.mWidth/5,Res.IMAGE_BLACK_HOLE.mHeight));
         for(int i=0;i<6;i++)if((cat.RayBits&(1<<i))!=0)
         {
             var tile=Rare("LIGHTNING_TILE"+(rare.Rand()%3+1));int width=tile.mWidth,height=tile.mHeight;

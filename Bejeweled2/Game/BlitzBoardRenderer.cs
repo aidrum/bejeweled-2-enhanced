@@ -44,7 +44,8 @@ public sealed class BlitzBoardRenderer(BlitzHudProcessState process)
         var gems=new BlitzGemDrawCalls(BottomCalls(g,deferOverlay,board.Tick),key=>Res.NativeImages[key].mNumRows*Res.NativeImages[key].mNumCols,
             key=>{var image=Res.NativeImages[key];return new(image.mWidth/image.mNumCols,image.mHeight/image.mNumRows);},
             (key,x,y)=>g.DrawImageF(Res.NativeImages[key],x,y),(key,x,y,angle)=>g.DrawImageRotated(Res.NativeImages[key],x,y,angle))
-            {PhoenixPiece=(piece,opacity)=>BlitzRareRenderer.DrawPiece(g,board,piece,opacity)};
+            {PhoenixPiece=(piece,opacity)=>BlitzRareRenderer.DrawPiece(g,board,piece,opacity),
+                VisiblePiece=piece=>SpawningGemVisibility.Visible(board,piece)};
         return new(gems,fast=>g.mFastStretch=fast,
             (progress,warning)=>board.DrawProgressNative(progress,warning,gems.Graphics,fast=>g.mFastStretch=fast),
             (key,x,y,r)=>g.DrawImageF(Res.NativeImages[key],x,y,new TRect(r.X,r.Y,r.Width,r.Height)),
@@ -77,7 +78,7 @@ public sealed class BlitzBoardRenderer(BlitzHudProcessState process)
         r=>g.SetClipRect(CanvasRect(r)),r=>g.FillRect(CanvasRect(r)),deferOverlay,
         key=>new(Res.NativeImages[key].mWidth,Res.NativeImages[key].mHeight),NativeAtlasImageIds.Global,new(255,255,255,255));
 
-    private static Font Font(uint key)=>Res.Font(Res.MainResourceGlobals.First(entry=>entry.Address==key).Name);
+    private static Font Font(uint key)=>Res.MobileFont(Res.MainResourceGlobals.First(entry=>entry.Address==key).Name);
     private static TRect CanvasRect(NativeSourceRect r)=>GlobalStaticVars.gSexyAppBase is Bejeweled2App app?
         app.Viewport.CanvasRect(r):new(r.X,r.Y,r.Width,r.Height);
 }

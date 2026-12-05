@@ -3,7 +3,10 @@ namespace Sexy;
 public sealed record BlitzGemDrawCalls(BlitzBoardDrawCalls Graphics,Func<uint,int> FrameCount,
     Func<uint,NativePoint> CelSize,Action<uint,float,float> ImageF,
     Action<uint,int,int,double> Rotated)
-{public Action<CPieceBej3State,float>? PhoenixPiece {get;init;}}
+{
+    public Action<CPieceBej3State,float>? PhoenixPiece {get;init;}
+    public Func<CPieceBej3State,bool>? VisiblePiece {get;init;}
+}
 
 public sealed partial class CBoardBej3State
 {
@@ -17,7 +20,7 @@ public sealed partial class CBoardBej3State
     // target never reads it. Do not import Live's SetScale or shrinking rules.
     public void DrawPieceNative(CPieceBej3State piece,BlitzGemDrawCalls calls,float unusedScale=1f)
     {
-        if(piece.IsFlagSet(3))return;var c=calls.Graphics;
+        if(piece.IsFlagSet(3)||calls.VisiblePiece?.Invoke(piece)==false)return;var c=calls.Graphics;
         float opacity=Float(0x1b4)*Float(0x1b8);
         if(Rare is not null&&piece.IsFlagSet(11)){calls.PhoenixPiece!(piece,opacity);return;}
         if(Byte(0x108c)!=0&&piece.MoveCreditId!=-1){c.Color(c.White);c.Font(0x2f6328);}

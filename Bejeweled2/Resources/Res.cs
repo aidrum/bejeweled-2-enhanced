@@ -63,5 +63,6 @@ public static partial class Res
 
     public static Image Image(string name) => manager.GetImageThrow(name);
     public static Font Font(string name) => name=="FONT_HUGE"?PcPresentationResources.Huge:manager.GetFontThrow(name);
+    public static Font MobileFont(string name) => manager.GetFontThrow(name);
     public static int Sound(string name) => manager.GetSoundThrow(name);
 }

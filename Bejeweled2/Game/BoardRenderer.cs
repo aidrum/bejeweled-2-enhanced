@@ -48,8 +48,13 @@ public sealed class BoardRenderer(BoardGemRenderer gems)
         {
             g.Translate(board.SpawnOffset100,board.SpawnOffset104);
             CPieceBej2[] ordered=board.GetPieceDrawOrder();board.PreparePieceLighting(ordered);
-            foreach(CPieceBej2 piece in ordered){gems.DrawBaseGem(g,board,piece);if(piece.Color<7)gems.DrawRequests(g,board.BuildPieceLightingDraws(piece));}
-            foreach(CPieceBej2? piece in board.Grid)if(piece is not null)gems.DrawRequests(g,board.BuildSparkleDraws(piece));
+            foreach(CPieceBej2 piece in ordered)
+            {
+                if(!SpawningGemVisibility.Visible(board,piece))continue;
+                gems.DrawBaseGem(g,board,piece);if(piece.Color<7)gems.DrawRequests(g,board.BuildPieceLightingDraws(piece));
+            }
+            foreach(CPieceBej2? piece in board.Grid)
+                if(piece is not null&&SpawningGemVisibility.Visible(board,piece))gems.DrawRequests(g,board.BuildSparkleDraws(piece));
             gems.DrawRequests(g,board.BuildSelectionDraws());gems.DrawRequests(g,board.BuildHyperFlashDraws());
         }
         finally{g.PopState();}

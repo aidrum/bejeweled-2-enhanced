@@ -33,11 +33,16 @@ public sealed class OriginalMainMenuWidget : OriginalInterfaceWidget,ButtonListe
         buttons[5]=new OriginalPodIconButton(5,this,Res.IMAGE_OPTIONS_BUTTON);
         buttons[6]=new OriginalMainMenuModeButton(6,this,0,"PUZZLE");
         puzzleButtonAtlas=app.GetImage("images/Game2",true)??throw new IOException("Missing Game2 menu artwork.");
-        ((OriginalMainMenuModeButton)buttons[6]).SetArtwork(AndroidArtwork.PuzzleButton,new(0,0,265,123));
         foreach(var button in buttons)AddWidget(button);
         using(var regions=JsonDocument.Parse(ContentFS.ReadAllBytes("images/Game2.json")))
+        {
+            var pill=regions.RootElement.GetProperty("puzzleButtonIos");
+            var iosPill=new Image(puzzleButtonAtlas,pill[0].GetInt32(),pill[1].GetInt32(),265,123)
+                {ArtworkOverride=AndroidArtwork.PuzzleButton};
+            ((OriginalMainMenuModeButton)buttons[6]).SetArtwork(iosPill,new(0,0,265,123));
             foreach(string name in new[]{"Twilight","Hyper","Cognito","Finity","Original"})
             {var r=regions.RootElement.GetProperty("secret"+name);secretLabels[name]=new(r[0].GetInt32(),r[1].GetInt32(),r[2].GetInt32(),r[3].GetInt32());}
+        }
         secretToggle=new(7,this);AddWidget(secretToggle);
         secretSound=app.mSoundManager.LoadSound("sounds/pc/mystery.wav");if(secretSound<0)throw new IOException("Missing original PC mystery sound.");
         transitions=new(logo.SlideIn,(id,dir,start,end)=>buttons[id].SlideIn(dir,start,end),logo.FadeOut,

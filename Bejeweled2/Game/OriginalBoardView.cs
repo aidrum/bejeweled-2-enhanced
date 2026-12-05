@@ -71,7 +71,7 @@ public sealed class OriginalBoardView : Widget,ButtonListener
             }
             else
             {
-                int x=menu.mX;hint.Move(x,34);undo.Resize(x,134,120,52);menu.Move(x,234);
+                int x=menu.mX;menu.Move(x,110);undo.Resize(x,180,120,52);hint.Move(x,250);
             }
             int boardX=board.SpawnOffset100,boardY=board.SpawnOffset104;
             reset.Resize(boardX+30,boardY+210,260,52);again.Resize(boardX+30,boardY+210,260,52);finish.Resize(boardX+30,boardY+265,260,52);
@@ -92,7 +92,11 @@ public sealed class OriginalBoardView : Widget,ButtonListener
         LayoutBoard(board.InputLayoutDirection);
         board.BeginInterfaceTransition(new(id=>Control(id).ResetTransition(),(id,d,s,e)=>Control(id).SlideIn(d,s,e),
             id=>Control(id).Update(),(_,_)=>{},(_,_,_,_)=>{},()=>{},SetVisible));
-        if(board.CognitoMode){undo.ResetTransition();undo.SlideIn(board.InputLayoutDirection==1?1:3,.15f,.55f);}
+        if(board.CognitoMode)
+        {
+            undo.ResetTransition();
+            undo.SlideIn(1,board.InputLayoutDirection==0?.2f:0,board.InputLayoutDirection==0?.7f:.5f);
+        }
         EnableControls();
     }
     public void EndInterface(){Board?.EndInterfaceTransition((id,s,e)=>Control(id).FadeOut(s,e));if(Cognito is not null)undo.FadeOut(0,.25f);}

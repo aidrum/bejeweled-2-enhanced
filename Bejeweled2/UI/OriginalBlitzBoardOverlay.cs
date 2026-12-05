@@ -5,7 +5,7 @@ namespace Sexy;
 // special tutorials retain their own hosts; there is no substitute countdown.
 public sealed class OriginalBlitzBoardOverlay : OriginalInterfaceWidget
 {
-    public OriginalBoardAnnouncement Announcement {get;}=new();
+    public OriginalBoardAnnouncement Announcement {get;}=new(mobileFont:true);
     private readonly OriginalBlitzMovingText movingText=new();
     public void ShowMovingText(string text,int duration){Announcement.Reset();movingText.Show(text,duration);}
     private readonly NativeBoardIntro intro=new();
