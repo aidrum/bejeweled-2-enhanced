@@ -38,7 +38,7 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
     public OriginalOptionsWidget(OriginalInterfaceHost host,bool blitzStyle=false):base(host)
     {
         this.blitzStyle=blitzStyle;
-        version=new("Bejeweled 2 Enhanced v"+GithubUpdateChecker.VersionText,Res.FONT_TINY_TEXT){Justification=1};version.SizeToFit();Add(NativeOptionsPart.Version,version);
+        version=new(GithubUpdateChecker.VersionText,Res.FONT_TINY_TEXT){Justification=1};version.SizeToFit();Add(NativeOptionsPart.Version,version);
         AddButton(NativeOptionsPart.Back,0,1,"BACK");AddButton(NativeOptionsPart.Quit,1,4,"QUIT");
         AddButton(NativeOptionsPart.Help,2,3,"HELP");if(!blitzStyle)AddButton(NativeOptionsPart.Scores,4,2,"SCORES");
         AddButton(NativeOptionsPart.Restart,5,0,"RESTART");AddButton(NativeOptionsPart.Legal,3,blitzStyle?2:0,"MORE OPTIONS");
