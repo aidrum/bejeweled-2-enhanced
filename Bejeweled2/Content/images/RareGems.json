@@ -1,0 +1,1341 @@
+{
+  "IMAGE_PHOENIX_SMOKE_TRAIL": {
+    "rect": [
+      2,
+      2,
+      840,
+      39
+    ],
+    "rows": 1,
+    "cols": 20,
+    "source": {
+      "name": "IMAGE_PHOENIX_SMOKE_TRAIL",
+      "global": 3335040,
+      "recordAddress": 2891056,
+      "fileOffset": 2886960,
+      "x": 1,
+      "y": 1,
+      "width": 840,
+      "height": 39,
+      "rows": 1,
+      "cols": 20,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game2"
+    }
+  },
+  "IMAGE_PHOENIX_PRESTIGE": {
+    "rect": [
+      846,
+      2,
+      280,
+      382
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_PRESTIGE",
+      "global": 3334616,
+      "recordAddress": 2891344,
+      "fileOffset": 2887248,
+      "x": 1,
+      "y": 1,
+      "width": 280,
+      "height": 382,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_ASH_FRONT": {
+    "rect": [
+      2,
+      45,
+      320,
+      100
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_ASH_FRONT",
+      "global": 3334628,
+      "recordAddress": 2891488,
+      "fileOffset": 2887392,
+      "x": 605,
+      "y": 1,
+      "width": 320,
+      "height": 100,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_PRISM_OFFER_SCREEN": {
+    "rect": [
+      326,
+      45,
+      257,
+      95
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PRISM_OFFER_SCREEN",
+      "global": 3334280,
+      "recordAddress": 2896816,
+      "fileOffset": 2892720,
+      "x": 1,
+      "y": 404,
+      "width": 257,
+      "height": 95,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_RARE_PANEL": {
+    "rect": [
+      587,
+      45,
+      225,
+      225
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RARE_PANEL",
+      "rows": 1,
+      "cols": 1,
+      "assembledFrom": "SlicedDialog native blue resources"
+    }
+  },
+  "IMAGE_TITLE_MOONSTONE": {
+    "rect": [
+      326,
+      144,
+      219,
+      40
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_TITLE_MOONSTONE",
+      "global": 3334336,
+      "recordAddress": 2897488,
+      "fileOffset": 2893392,
+      "x": 1,
+      "y": 501,
+      "width": 219,
+      "height": 40,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_RG_BTN_GREEN": {
+    "rect": [
+      2,
+      149,
+      201,
+      74
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RG_BTN_GREEN",
+      "global": 3334300,
+      "recordAddress": 2897056,
+      "fileOffset": 2892960,
+      "x": 323,
+      "y": 563,
+      "width": 201,
+      "height": 74,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_RG_BTN_GREEN_SELECTED": {
+    "rect": [
+      207,
+      188,
+      201,
+      74
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RG_BTN_GREEN_SELECTED",
+      "global": 3334304,
+      "recordAddress": 2897104,
+      "fileOffset": 2893008,
+      "x": 526,
+      "y": 572,
+      "width": 201,
+      "height": 74,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_ANCHOVY": {
+    "rect": [
+      2,
+      227,
+      174,
+      177
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_ANCHOVY",
+      "global": 3334640,
+      "recordAddress": 2891632,
+      "fileOffset": 2887536,
+      "x": 605,
+      "y": 103,
+      "width": 174,
+      "height": 177,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_WINKY_BODY": {
+    "rect": [
+      180,
+      266,
+      176,
+      172
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_WINKY_BODY",
+      "global": 3334644,
+      "recordAddress": 2891680,
+      "fileOffset": 2887584,
+      "x": 781,
+      "y": 103,
+      "width": 176,
+      "height": 172,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_TITLE_CATSEYE": {
+    "rect": [
+      2,
+      408,
+      174,
+      40
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_TITLE_CATSEYE",
+      "global": 3334360,
+      "recordAddress": 2897776,
+      "fileOffset": 2893680,
+      "x": 553,
+      "y": 648,
+      "width": 174,
+      "height": 40,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_ADD_COINS_BACKGROUND_SHORT": {
+    "rect": [
+      360,
+      266,
+      172,
+      31
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_ADD_COINS_BACKGROUND_SHORT",
+      "global": 3334388,
+      "recordAddress": 2898112,
+      "fileOffset": 2894016,
+      "x": 305,
+      "y": 775,
+      "width": 172,
+      "height": 31,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_ASH_BACK": {
+    "rect": [
+      536,
+      274,
+      165,
+      93
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_ASH_BACK",
+      "global": 3334704,
+      "recordAddress": 2892400,
+      "fileOffset": 2888304,
+      "x": 785,
+      "y": 277,
+      "width": 165,
+      "height": 93,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_CATSEYE_OFFER_SCREEN": {
+    "rect": [
+      360,
+      301,
+      164,
+      164
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_CATSEYE_OFFER_SCREEN",
+      "global": 3334272,
+      "recordAddress": 2896720,
+      "fileOffset": 2892624,
+      "x": 514,
+      "y": 323,
+      "width": 164,
+      "height": 164,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_TITLE_PHOENIX_1": {
+    "rect": [
+      412,
+      188,
+      160,
+      40
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_TITLE_PHOENIX_1",
+      "global": 3334364,
+      "recordAddress": 2897824,
+      "fileOffset": 2893728,
+      "x": 487,
+      "y": 724,
+      "width": 160,
+      "height": 40,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_MOONSTONE_OFFER_SCREEN": {
+    "rect": [
+      180,
+      442,
+      152,
+      149
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_MOONSTONE_OFFER_SCREEN",
+      "global": 3334288,
+      "recordAddress": 2896912,
+      "fileOffset": 2892816,
+      "x": 844,
+      "y": 323,
+      "width": 152,
+      "height": 149,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_PHOENIX_FEATHER_GOLD": {
+    "rect": [
+      2,
+      452,
+      151,
+      50
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_FEATHER_GOLD",
+      "global": 3334748,
+      "recordAddress": 2892928,
+      "fileOffset": 2888832,
+      "x": 803,
+      "y": 498,
+      "width": 151,
+      "height": 50,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_RG_BTN_CANCEL": {
+    "rect": [
+      2,
+      506,
+      149,
+      49
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RG_BTN_CANCEL",
+      "global": 3334352,
+      "recordAddress": 2897680,
+      "fileOffset": 2893584,
+      "x": 185,
+      "y": 724,
+      "width": 149,
+      "height": 49,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_RG_BTN_CANCEL_SELECTED": {
+    "rect": [
+      2,
+      559,
+      149,
+      49
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RG_BTN_CANCEL_SELECTED",
+      "global": 3334356,
+      "recordAddress": 2897728,
+      "fileOffset": 2893632,
+      "x": 336,
+      "y": 724,
+      "width": 149,
+      "height": 49,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_TITLE_RARE_GEM": {
+    "rect": [
+      412,
+      232,
+      149,
+      30
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_TITLE_RARE_GEM",
+      "global": 3334396,
+      "recordAddress": 2898208,
+      "fileOffset": 2894112,
+      "x": 595,
+      "y": 787,
+      "width": 149,
+      "height": 30,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_RG_LABEL_HARVEST": {
+    "rect": [
+      528,
+      371,
+      148,
+      23
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RG_LABEL_HARVEST",
+      "global": 3334424,
+      "recordAddress": 2898544,
+      "fileOffset": 2894448,
+      "x": 1,
+      "y": 823,
+      "width": 148,
+      "height": 23,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_PHOENIX_FEATHER": {
+    "rect": [
+      680,
+      371,
+      145,
+      40
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_FEATHER",
+      "global": 3334752,
+      "recordAddress": 2892976,
+      "fileOffset": 2888880,
+      "x": 854,
+      "y": 707,
+      "width": 145,
+      "height": 40,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_ANCHOVY_EYEPULSE": {
+    "rect": [
+      528,
+      398,
+      123,
+      124
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_ANCHOVY_EYEPULSE",
+      "global": 3334708,
+      "recordAddress": 2892448,
+      "fileOffset": 2888352,
+      "x": 883,
+      "y": 372,
+      "width": 123,
+      "height": 124,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_PHOENIX_FIRE3": {
+    "rect": [
+      336,
+      469,
+      49,
+      122
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_FIRE3",
+      "global": 3335048,
+      "recordAddress": 2891152,
+      "fileOffset": 2887056,
+      "x": 900,
+      "y": 1,
+      "width": 49,
+      "height": 122,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game2"
+    }
+  },
+  "IMAGE_PHOENIX_FIRE2": {
+    "rect": [
+      389,
+      469,
+      55,
+      114
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_FIRE2",
+      "global": 3335044,
+      "recordAddress": 2891104,
+      "fileOffset": 2887008,
+      "x": 843,
+      "y": 1,
+      "width": 55,
+      "height": 114,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game2"
+    }
+  },
+  "IMAGE_TITLE_PHOENIX_2": {
+    "rect": [
+      705,
+      274,
+      114,
+      40
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_TITLE_PHOENIX_2",
+      "global": 3334392,
+      "recordAddress": 2898160,
+      "fileOffset": 2894064,
+      "x": 479,
+      "y": 787,
+      "width": 114,
+      "height": 40,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_PHOENIX_KAMIKAZE": {
+    "rect": [
+      705,
+      318,
+      113,
+      40
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_KAMIKAZE",
+      "global": 3334768,
+      "recordAddress": 2893168,
+      "fileOffset": 2889072,
+      "x": 805,
+      "y": 825,
+      "width": 113,
+      "height": 40,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_RG_LABEL_ABANDON": {
+    "rect": [
+      207,
+      149,
+      113,
+      19
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RG_LABEL_ABANDON",
+      "global": 3334512,
+      "recordAddress": 2899600,
+      "fileOffset": 2895504,
+      "x": 514,
+      "y": 296,
+      "width": 113,
+      "height": 19,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_PHOENIX_FIRE4": {
+    "rect": [
+      448,
+      469,
+      37,
+      105
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_FIRE4",
+      "global": 3335056,
+      "recordAddress": 2891248,
+      "fileOffset": 2887152,
+      "x": 1,
+      "y": 42,
+      "width": 37,
+      "height": 105,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game2"
+    }
+  },
+  "IMAGE_PHOENIX_FIRE1": {
+    "rect": [
+      829,
+      388,
+      57,
+      91
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_FIRE1",
+      "global": 3335052,
+      "recordAddress": 2891200,
+      "fileOffset": 2887104,
+      "x": 951,
+      "y": 1,
+      "width": 57,
+      "height": 91,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game2"
+    }
+  },
+  "IMAGE_PHOENIX_FIRE5": {
+    "rect": [
+      816,
+      45,
+      26,
+      81
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PHOENIX_FIRE5",
+      "global": 3335060,
+      "recordAddress": 2891296,
+      "fileOffset": 2887200,
+      "x": 40,
+      "y": 42,
+      "width": 26,
+      "height": 81,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game2"
+    }
+  },
+  "IMAGE_GENERIC_DIALOG_CORNER_BLUE": {
+    "rect": [
+      655,
+      415,
+      75,
+      75
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_GENERIC_DIALOG_CORNER_BLUE",
+      "global": 3334372,
+      "recordAddress": 2897920,
+      "fileOffset": 2893824,
+      "x": 582,
+      "y": 489,
+      "width": 75,
+      "height": 75,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_LASER": {
+    "rect": [
+      734,
+      415,
+      75,
+      75
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_LASER",
+      "global": 3334756,
+      "recordAddress": 2893024,
+      "fileOffset": 2888928,
+      "x": 927,
+      "y": 1,
+      "width": 75,
+      "height": 75,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_GENERIC_DIALOG_SIDE_BLUE": {
+    "rect": [
+      705,
+      362,
+      75,
+      1
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_GENERIC_DIALOG_SIDE_BLUE",
+      "global": 3334580,
+      "recordAddress": 2900416,
+      "fileOffset": 2896320,
+      "x": 514,
+      "y": 317,
+      "width": 75,
+      "height": 1,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_GENERIC_DIALOG_TOP_BLUE": {
+    "rect": [
+      576,
+      144,
+      1,
+      75
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_GENERIC_DIALOG_TOP_BLUE",
+      "global": 3334588,
+      "recordAddress": 2900512,
+      "fileOffset": 2896416,
+      "x": 1009,
+      "y": 201,
+      "width": 1,
+      "height": 75,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  },
+  "IMAGE_EYE_FLARE": {
+    "rect": [
+      890,
+      388,
+      64,
+      66
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_EYE_FLARE",
+      "global": 3334780,
+      "recordAddress": 2893312,
+      "fileOffset": 2889216,
+      "x": 959,
+      "y": 78,
+      "width": 64,
+      "height": 66,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_WINKY_EYES_CLOSE": {
+    "rect": [
+      958,
+      388,
+      62,
+      27
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_WINKY_EYES_CLOSE",
+      "global": 3334832,
+      "recordAddress": 2893936,
+      "fileOffset": 2889840,
+      "x": 803,
+      "y": 467,
+      "width": 62,
+      "height": 27,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_RAINBOW_CORONA": {
+    "rect": [
+      1024,
+      388,
+      60,
+      60
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_RAINBOW_CORONA",
+      "global": 3334788,
+      "recordAddress": 2893408,
+      "fileOffset": 2889312,
+      "x": 959,
+      "y": 146,
+      "width": 60,
+      "height": 60,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_PRISM_GLOW": {
+    "rect": [
+      958,
+      419,
+      50,
+      50
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_PRISM_GLOW",
+      "global": 3334796,
+      "recordAddress": 2893504,
+      "fileOffset": 2889408,
+      "x": 959,
+      "y": 208,
+      "width": 50,
+      "height": 50,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_ASH_TOP": {
+    "rect": [
+      1088,
+      388,
+      47,
+      32
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_ASH_TOP",
+      "global": 3334860,
+      "recordAddress": 2894272,
+      "fileOffset": 2890176,
+      "x": 740,
+      "y": 971,
+      "width": 47,
+      "height": 32,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_INGAME_PRISM": {
+    "rect": [
+      489,
+      469,
+      35,
+      34
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_INGAME_PRISM",
+      "global": 3334868,
+      "recordAddress": 2894368,
+      "fileOffset": 2890272,
+      "x": 829,
+      "y": 971,
+      "width": 35,
+      "height": 34,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_LIGHTNING_TILE1": {
+    "rect": [
+      489,
+      507,
+      32,
+      32
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_LIGHTNING_TILE1",
+      "global": 3334872,
+      "recordAddress": 2894416,
+      "fileOffset": 2890320,
+      "x": 866,
+      "y": 971,
+      "width": 32,
+      "height": 32,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_LIGHTNING_TILE2": {
+    "rect": [
+      1088,
+      424,
+      32,
+      32
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_LIGHTNING_TILE2",
+      "global": 3334876,
+      "recordAddress": 2894464,
+      "fileOffset": 2890368,
+      "x": 1,
+      "y": 975,
+      "width": 32,
+      "height": 32,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_LIGHTNING_TILE3": {
+    "rect": [
+      890,
+      458,
+      32,
+      32
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_LIGHTNING_TILE3",
+      "global": 3334880,
+      "recordAddress": 2894512,
+      "fileOffset": 2890416,
+      "x": 35,
+      "y": 975,
+      "width": 32,
+      "height": 32,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_WINKY_BEAK_OPEN": {
+    "rect": [
+      816,
+      130,
+      24,
+      31
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_WINKY_BEAK_OPEN",
+      "global": 3334908,
+      "recordAddress": 2894848,
+      "fileOffset": 2890752,
+      "x": 998,
+      "y": 306,
+      "width": 24,
+      "height": 31,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_INGAME_CATSEYE": {
+    "rect": [
+      926,
+      458,
+      28,
+      28
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_INGAME_CATSEYE",
+      "global": 3334892,
+      "recordAddress": 2894656,
+      "fileOffset": 2890560,
+      "x": 99,
+      "y": 975,
+      "width": 28,
+      "height": 28,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_INGAME_MOONSTONE": {
+    "rect": [
+      1012,
+      452,
+      28,
+      28
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_INGAME_MOONSTONE",
+      "global": 3334896,
+      "recordAddress": 2894704,
+      "fileOffset": 2890608,
+      "x": 129,
+      "y": 975,
+      "width": 28,
+      "height": 28,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_WINKY_WINK": {
+    "rect": [
+      180,
+      227,
+      23,
+      27
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_WINKY_WINK",
+      "global": 3334960,
+      "recordAddress": 2895472,
+      "fileOffset": 2891376,
+      "x": 188,
+      "y": 975,
+      "width": 23,
+      "height": 27,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_WINKY_BEAK_CLOSE": {
+    "rect": [
+      336,
+      442,
+      16,
+      22
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_WINKY_BEAK_CLOSE",
+      "global": 3334992,
+      "recordAddress": 2895856,
+      "fileOffset": 2891760,
+      "x": 1005,
+      "y": 260,
+      "width": 16,
+      "height": 22,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Game"
+    }
+  },
+  "IMAGE_GENERIC_DIALOG_FILL_BLUE": {
+    "rect": [
+      581,
+      144,
+      1,
+      1
+    ],
+    "rows": 1,
+    "cols": 1,
+    "source": {
+      "name": "IMAGE_GENERIC_DIALOG_FILL_BLUE",
+      "global": 3334608,
+      "recordAddress": 2900752,
+      "fileOffset": 2896656,
+      "x": 999,
+      "y": 214,
+      "width": 1,
+      "height": 1,
+      "rows": 1,
+      "cols": 1,
+      "animType": 0,
+      "frameDelay": 0,
+      "beginDelay": 0,
+      "endDelay": 0,
+      "atlas": "Shell2"
+    }
+  }
+}

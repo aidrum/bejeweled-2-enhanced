@@ -1,0 +1,923 @@
+[
+  {
+    "aimage": "p1",
+    "dimage": "dplanet",
+    "name": "Centauri Prime",
+    "mapx": "560",
+    "mapy": "63",
+    "bkg": "images\\backdrops\\backdrop00",
+    "desc": "You must solve 4 of the 5 puzzles on each planet.\n\nThis will open the warp gate to the next planet.",
+    "moons": [
+      {
+        "name": "Centauri - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz1",
+        "uimage": "Moon01",
+        "file": "1. pairs.bpz"
+      },
+      {
+        "name": "Centauri - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz1",
+        "uimage": "Moon01",
+        "file": "2. above and below.bpz"
+      },
+      {
+        "name": "Centauri - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz1",
+        "uimage": "Moon01",
+        "file": "26. green right.bpz"
+      },
+      {
+        "name": "Centauri - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz1",
+        "uimage": "Moon01",
+        "file": "4. house.bpz"
+      },
+      {
+        "name": "Centauri - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz1",
+        "uimage": "Moon01",
+        "file": "5. test1.bpz"
+      }
+    ],
+    "tutorial": {
+      "file": "tutorial0.bpz",
+      "text": [
+        "Clear all gems to complete the puzzle.",
+        "",
+        "Complete at least 4 of the 5 puzzles on",
+        "each planet to unlock the next planet."
+      ],
+      "moves": [
+        {
+          "col": 3,
+          "row": 5
+        },
+        {
+          "col": 4,
+          "row": 5
+        }
+      ]
+    }
+  },
+  {
+    "aimage": "p2",
+    "dimage": "dplanet",
+    "name": "Tau Heximus",
+    "mapx": "455",
+    "mapy": "39",
+    "bkg": "images\\backdrops\\backdrop01",
+    "desc": "Master the art of creating Power Gems on this world.\n\nSolve 4 of 5 to proceed.",
+    "moons": [
+      {
+        "name": "Tau Heximus - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz2",
+        "uimage": "Moon02",
+        "file": "6. power on.bpz"
+      },
+      {
+        "name": "Tau Heximus - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz2",
+        "uimage": "Moon02",
+        "file": "7. chain reaction.bpz"
+      },
+      {
+        "name": "Tau Heximus - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz2",
+        "uimage": "Moon02",
+        "file": "8. test2.bpz"
+      },
+      {
+        "name": "Tau Heximus - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz2",
+        "uimage": "Moon02",
+        "file": "9. power switch.bpz"
+      },
+      {
+        "name": "Tau Heximus - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz2",
+        "uimage": "Moon02",
+        "file": "10. power transfer.bpz"
+      }
+    ],
+    "tutorial": {
+      "file": "tutorial2.bpz",
+      "text": [
+        "Make a set of 4 gems to create a Power Gem.",
+        "",
+        "When you use a Power Gem in another set it will detonate,",
+        "destroying adjacent gems!"
+      ],
+      "moves": [
+        {
+          "col": 4,
+          "row": 4
+        },
+        {
+          "col": 5,
+          "row": 4
+        },
+        {
+          "col": 5,
+          "row": 7
+        },
+        {
+          "col": 4,
+          "row": 7
+        }
+      ]
+    }
+  },
+  {
+    "aimage": "p3",
+    "dimage": "dplanet",
+    "name": "Ceti Alpha V",
+    "mapx": "324",
+    "mapy": "48",
+    "bkg": "images\\backdrops\\backdrop02",
+    "desc": "Hyper Cubes are the key to this world.\n\nSolve 4 of the 5 puzzles to continue.",
+    "moons": [
+      {
+        "name": "Ceti Alpha V - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz3",
+        "uimage": "Moon03",
+        "file": "11. long reach.bpz"
+      },
+      {
+        "name": "Ceti Alpha V - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz3",
+        "uimage": "Moon03",
+        "file": "12. cube row 1.bpz"
+      },
+      {
+        "name": "Ceti Alpha V - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz3",
+        "uimage": "Moon03",
+        "file": "13. cancellation.bpz"
+      },
+      {
+        "name": "Ceti Alpha V - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz3",
+        "uimage": "Moon03",
+        "file": "14. five down.bpz"
+      },
+      {
+        "name": "Ceti Alpha V - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz3",
+        "uimage": "Moon03",
+        "file": "15. rocket.bpz"
+      }
+    ],
+    "tutorial": {
+      "file": "tutorial3.bpz",
+      "text": [
+        "Make a Hyper Cube by combining 5 gems in a row.",
+        "",
+        "Swap the Hyper Cube to destroy all gems of one color."
+      ],
+      "moves": [
+        {
+          "col": 4,
+          "row": 6
+        },
+        {
+          "col": 4,
+          "row": 7
+        },
+        {
+          "col": 4,
+          "row": 7
+        },
+        {
+          "col": 4,
+          "row": 6
+        }
+      ]
+    }
+  },
+  {
+    "aimage": "p4",
+    "dimage": "dplanet",
+    "name": "Seraph III",
+    "mapx": "205",
+    "mapy": "79",
+    "bkg": "images\\backdrops\\backdrop03",
+    "desc": "This is the first planet with Rocks, inert obstacles you must destroy.\n\nSolve 4 of 5 to go on.",
+    "moons": [
+      {
+        "name": "Seraph III - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz4",
+        "uimage": "Moon04",
+        "file": "16. demolition.bpz"
+      },
+      {
+        "name": "Seraph III - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz4",
+        "uimage": "Moon04",
+        "file": "17. buttress.bpz"
+      },
+      {
+        "name": "Seraph III - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz4",
+        "uimage": "Moon04",
+        "file": "18. pillar.bpz"
+      },
+      {
+        "name": "Seraph III - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz4",
+        "uimage": "Moon04",
+        "file": "19. red herring.bpz"
+      },
+      {
+        "name": "Seraph III - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz4",
+        "uimage": "Moon04",
+        "file": "20. gathering stones.bpz"
+      }
+    ],
+    "tutorial": {
+      "file": "tutorial4.bpz",
+      "text": [
+        "Rocks are inert and cannot be removed by matching.",
+        "",
+        "You must blow them up with Power Gems or Hyper Cubes!"
+      ],
+      "moves": [
+        {
+          "col": 3,
+          "row": 5
+        },
+        {
+          "col": 3,
+          "row": 6
+        }
+      ]
+    }
+  },
+  {
+    "aimage": "p5",
+    "dimage": "dplanet",
+    "name": "Vermithrax II",
+    "mapx": "120",
+    "mapy": "136",
+    "bkg": "images\\backdrops\\backdrop04",
+    "desc": "Use the skills you have learned to master this world.\n\nSolve 4 of the 5 puzzles to continue.",
+    "moons": [
+      {
+        "name": "Vermithrax II - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz5",
+        "uimage": "Moon06",
+        "file": "3. white meet.bpz"
+      },
+      {
+        "name": "Vermithrax II - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz5",
+        "uimage": "Moon06",
+        "file": "27. toward middle.bpz"
+      },
+      {
+        "name": "Vermithrax II - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz5",
+        "uimage": "Moon06",
+        "file": "28. hi and low.bpz"
+      },
+      {
+        "name": "Vermithrax II - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz5",
+        "uimage": "Moon06",
+        "file": "29. broken symmetry.bpz"
+      },
+      {
+        "name": "Vermithrax II - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz5",
+        "uimage": "Moon06",
+        "file": "30. towers.bpz"
+      }
+    ],
+    "tutorial": {
+      "file": "tutorial5.bpz",
+      "text": [
+        "You can swap gems into open space to make a match.",
+        "",
+        "Try it with the gems below!"
+      ],
+      "moves": [
+        {
+          "col": 5,
+          "row": 5
+        },
+        {
+          "col": 6,
+          "row": 5
+        },
+        {
+          "col": 2,
+          "row": 7
+        },
+        {
+          "col": 2,
+          "row": 6
+        }
+      ]
+    }
+  },
+  {
+    "aimage": "p6",
+    "dimage": "dplanet",
+    "name": "Maya III",
+    "mapx": "74",
+    "mapy": "231",
+    "bkg": "images\\backdrops\\backdrop05",
+    "desc": "There are many rocks on this world. Use Hyper Cubes to blast them!\n\nSolve 4 of the 5 puzzles to go to the next world.",
+    "moons": [
+      {
+        "name": "Maya III - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz6",
+        "uimage": "Moon11",
+        "file": "51. rock checker house.bpz"
+      },
+      {
+        "name": "Maya III - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz6",
+        "uimage": "Moon11",
+        "file": "52. rock checker tall house.bpz"
+      },
+      {
+        "name": "Maya III - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz6",
+        "uimage": "Moon11",
+        "file": "53. 5x7 rock checker.bpz"
+      },
+      {
+        "name": "Maya III - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz6",
+        "uimage": "Moon11",
+        "file": "54. 6x6 rock checker.bpz"
+      },
+      {
+        "name": "Maya III - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz6",
+        "uimage": "Moon11",
+        "file": "55. rock checker triangle.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p7",
+    "dimage": "dplanet",
+    "name": "Hegemon V",
+    "mapx": "84",
+    "mapy": "351",
+    "bkg": "images\\backdrops\\backdrop06",
+    "desc": "Use time bombs to destroy gems and rocks here.\n\nSolve 4 of the 5 puzzles to go onwards.",
+    "moons": [
+      {
+        "name": "Hegemon V - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz7",
+        "uimage": "Moon07",
+        "file": "31. countdown.bpz"
+      },
+      {
+        "name": "Hegemon V - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz7",
+        "uimage": "Moon07",
+        "file": "32. race.bpz"
+      },
+      {
+        "name": "Hegemon V - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz7",
+        "uimage": "Moon07",
+        "file": "33. test5.bpz"
+      },
+      {
+        "name": "Hegemon V - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz7",
+        "uimage": "Moon07",
+        "file": "34. race2.bpz"
+      },
+      {
+        "name": "Hegemon V - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz7",
+        "uimage": "Moon07",
+        "file": "35. delay.bpz"
+      }
+    ],
+    "tutorial": {
+      "file": "tutorial7.bpz",
+      "text": [
+        "Bombs can be used to destroy gems and rocks.",
+        "",
+        "Bombs explode after their timer reaches zero."
+      ],
+      "moves": [
+        {
+          "col": 4,
+          "row": 4
+        },
+        {
+          "col": 4,
+          "row": 5
+        },
+        {
+          "col": 4,
+          "row": 6
+        },
+        {
+          "col": 4,
+          "row": 7
+        }
+      ]
+    }
+  },
+  {
+    "aimage": "p8",
+    "dimage": "dplanet",
+    "name": "Toroid X",
+    "mapx": "152",
+    "mapy": "441",
+    "bkg": "images\\backdrops\\backdrop07",
+    "desc": "This world has a Checkerboard theme.\n\nSolve 4 of the 5 puzzles to go to the next world.",
+    "moons": [
+      {
+        "name": "Toroid X - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz8",
+        "uimage": "Moon05",
+        "file": "21. 5x5 checkerboard minus one.bpz"
+      },
+      {
+        "name": "Toroid X - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz8",
+        "uimage": "Moon05",
+        "file": "22. 5x5 212 checker.bpz"
+      },
+      {
+        "name": "Toroid X - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz8",
+        "uimage": "Moon05",
+        "file": "23. 4x5 211 checker.bpz"
+      },
+      {
+        "name": "Toroid X - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz8",
+        "uimage": "Moon05",
+        "file": "24. 4x5 checkerboard.bpz"
+      },
+      {
+        "name": "Toroid X - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz8",
+        "uimage": "Moon05",
+        "file": "25. 5x5 checkerboard.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p9",
+    "dimage": "dplanet",
+    "name": "Channon Doa",
+    "mapx": "258",
+    "mapy": "439",
+    "bkg": "images\\backdrops\\backdrop08",
+    "desc": "Remember, you can swap gems into empty spaces.\n\nSolve 4 of the 5 puzzles to go on.",
+    "moons": [
+      {
+        "name": "Channon Doa - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz9",
+        "uimage": "Moon12",
+        "file": "56. gaps.bpz"
+      },
+      {
+        "name": "Channon Doa - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz9",
+        "uimage": "Moon12",
+        "file": "57. valley.bpz"
+      },
+      {
+        "name": "Channon Doa - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz9",
+        "uimage": "Moon12",
+        "file": "58. columns.bpz"
+      },
+      {
+        "name": "Channon Doa - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz9",
+        "uimage": "Moon12",
+        "file": "60. columns3.bpz"
+      },
+      {
+        "name": "Channon Doa - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz9",
+        "uimage": "Moon12",
+        "file": "59. columns2.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p10",
+    "dimage": "dplanet",
+    "name": "Gamma Core",
+    "mapx": "394",
+    "mapy": "431",
+    "bkg": "images\\backdrops\\backdrop09",
+    "desc": "Use all your skills to solve this planet.\n\nSolve 4 of the 5 puzzles to go to the next world.",
+    "moons": [
+      {
+        "name": "Gamma Core - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz10",
+        "uimage": "Moon08",
+        "file": "36. easy climb.bpz"
+      },
+      {
+        "name": "Gamma Core - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz10",
+        "uimage": "Moon08",
+        "file": "37. mound.bpz"
+      },
+      {
+        "name": "Gamma Core - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz10",
+        "uimage": "Moon08",
+        "file": "38. hill.bpz"
+      },
+      {
+        "name": "Gamma Core - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz10",
+        "uimage": "Moon08",
+        "file": "40. peak.bpz"
+      },
+      {
+        "name": "Gamma Core - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz10",
+        "uimage": "Moon08",
+        "file": "39. mountain.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p11",
+    "dimage": "dplanet",
+    "name": "Viceroy VII",
+    "mapx": "504",
+    "mapy": "378",
+    "bkg": "images\\backdrops\\backdrop10",
+    "desc": "Power Gems are the key to this world.\n\nSolve 4 of the 5 puzzles to go on.",
+    "moons": [
+      {
+        "name": "Viceroy VII - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz11",
+        "uimage": "Moon14",
+        "file": "68. get the red out.bpz"
+      },
+      {
+        "name": "Viceroy VII - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz11",
+        "uimage": "Moon14",
+        "file": "66. ox.bpz"
+      },
+      {
+        "name": "Viceroy VII - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz11",
+        "uimage": "Moon14",
+        "file": "67. test3.bpz"
+      },
+      {
+        "name": "Viceroy VII - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz11",
+        "uimage": "Moon14",
+        "file": "69. test7.bpz"
+      },
+      {
+        "name": "Viceroy VII - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz11",
+        "uimage": "Moon14",
+        "file": "70. four rocks.bpz"
+      }
+    ],
+    "tutorial": {
+      "file": "tutorial8.bpz",
+      "text": [
+        "Making L-shaped sets also creates Power Gems."
+      ],
+      "moves": [
+        {
+          "col": 3,
+          "row": 7
+        },
+        {
+          "col": 4,
+          "row": 7
+        },
+        {
+          "col": 4,
+          "row": 7
+        },
+        {
+          "col": 3,
+          "row": 7
+        }
+      ]
+    }
+  },
+  {
+    "aimage": "p12",
+    "dimage": "dplanet",
+    "name": "Sequentus Beta",
+    "mapx": "573",
+    "mapy": "298",
+    "bkg": "images\\backdrops\\backdrop11",
+    "desc": "Timing is critical for these bomb puzzles.\n\nSolve 4 of the 5 puzzles to continue.",
+    "moons": [
+      {
+        "name": "Sequentus Beta - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz12",
+        "uimage": "Moon10",
+        "file": "46. cool moves.bpz"
+      },
+      {
+        "name": "Sequentus Beta - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz12",
+        "uimage": "Moon10",
+        "file": "47. short fuse.bpz"
+      },
+      {
+        "name": "Sequentus Beta - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz12",
+        "uimage": "Moon10",
+        "file": "48. long fuse.bpz"
+      },
+      {
+        "name": "Sequentus Beta - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz12",
+        "uimage": "Moon10",
+        "file": "49. leftovers.bpz"
+      },
+      {
+        "name": "Sequentus Beta - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz12",
+        "uimage": "Moon10",
+        "file": "50. patience.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p13",
+    "dimage": "dplanet",
+    "name": "Lexicon Delta",
+    "mapx": "557",
+    "mapy": "200",
+    "bkg": "images\\backdrops\\backdrop12",
+    "desc": "You'll need all your skills for these tough puzzles.\n\nSolve 4 of 5 to go on.",
+    "moons": [
+      {
+        "name": "Lexicon Delta - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz13",
+        "uimage": "Moon13",
+        "file": "62. 6x6 checker split.bpz"
+      },
+      {
+        "name": "Lexicon Delta - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz13",
+        "uimage": "Moon13",
+        "file": "63. 6x6 flag.bpz"
+      },
+      {
+        "name": "Lexicon Delta - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz13",
+        "uimage": "Moon13",
+        "file": "64. 6x6 checker split2.bpz"
+      },
+      {
+        "name": "Lexicon Delta - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz13",
+        "uimage": "Moon13",
+        "file": "61. 6x6 checker rock diag.bpz"
+      },
+      {
+        "name": "Lexicon Delta - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz13",
+        "uimage": "Moon13",
+        "file": "65. 6x6 octagon target.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p14",
+    "dimage": "dplanet",
+    "name": "Gaean Reach",
+    "mapx": "464",
+    "mapy": "161",
+    "bkg": "images\\backdrops\\backdrop13",
+    "desc": "These 2-color grids will test your abilities.\n\nSolve 4 of the 5 puzzles to go on.",
+    "moons": [
+      {
+        "name": "Gaean Reach - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz14",
+        "uimage": "Moon15",
+        "file": "71. 2x2 cell 2x3 checker.bpz"
+      },
+      {
+        "name": "Gaean Reach - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz14",
+        "uimage": "Moon15",
+        "file": "72. 2x2 cell 3x3 checker.bpz"
+      },
+      {
+        "name": "Gaean Reach - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz14",
+        "uimage": "Moon15",
+        "file": "73. 4x8 checkerboard.bpz"
+      },
+      {
+        "name": "Gaean Reach - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz14",
+        "uimage": "Moon15",
+        "file": "74. 7x4 checkerboard.bpz"
+      },
+      {
+        "name": "Gaean Reach - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz14",
+        "uimage": "Moon15",
+        "file": "75. 8x8 checkerboard.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p15",
+    "dimage": "dplanet",
+    "name": "Virago Ceti",
+    "mapx": "378",
+    "mapy": "188",
+    "bkg": "images\\backdrops\\backdrop14",
+    "desc": "Prepare for the most advanced puzzles yet.\n\nSolve 4 of the 5 to go on.",
+    "moons": [
+      {
+        "name": "Virago Ceti - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz15",
+        "uimage": "Moon16",
+        "file": "76. pyramid power.bpz"
+      },
+      {
+        "name": "Virago Ceti - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz15",
+        "uimage": "Moon16",
+        "file": "77. easy triangle.bpz"
+      },
+      {
+        "name": "Virago Ceti - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz15",
+        "uimage": "Moon16",
+        "file": "78. small triangle.bpz"
+      },
+      {
+        "name": "Virago Ceti - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz15",
+        "uimage": "Moon16",
+        "file": "79. pairs2.bpz"
+      },
+      {
+        "name": "Virago Ceti - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz15",
+        "uimage": "Moon16",
+        "file": "80. pairs3.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "p16",
+    "dimage": "dplanet",
+    "name": "Dorsal Minor",
+    "mapx": "303",
+    "mapy": "252",
+    "bkg": "images\\backdrops\\backdrop15",
+    "desc": "This is it... the final test of your abilities!\n\nCan you conquer it?",
+    "moons": [
+      {
+        "name": "Dorsal Minor - 1",
+        "dimage": "dmoon",
+        "simage": "Moonz16",
+        "uimage": "Moon09",
+        "file": "41. B.bpz"
+      },
+      {
+        "name": "Dorsal Minor - 2",
+        "dimage": "dmoon",
+        "simage": "Moonz16",
+        "uimage": "Moon09",
+        "file": "42. J.bpz"
+      },
+      {
+        "name": "Dorsal Minor - 3",
+        "dimage": "dmoon",
+        "simage": "Moonz16",
+        "uimage": "Moon09",
+        "file": "43. W.bpz"
+      },
+      {
+        "name": "Dorsal Minor - 4",
+        "dimage": "dmoon",
+        "simage": "Moonz16",
+        "uimage": "Moon09",
+        "file": "44. L.bpz"
+      },
+      {
+        "name": "Dorsal Minor - 5",
+        "dimage": "dmoon",
+        "simage": "Moonz16",
+        "uimage": "Moon09",
+        "file": "45. D.bpz"
+      }
+    ],
+    "tutorial": null
+  },
+  {
+    "aimage": "Center-planet",
+    "dimage": "Center-planet",
+    "name": "El Sol",
+    "mapx": "190",
+    "mapy": "276",
+    "bkg": "puzzles\\Galaxy One\\puzzleendplanet",
+    "moons": [],
+    "tutorial": null
+  }
+]

@@ -1,0 +1,2094 @@
+{
+  "apkSha256": "675231a50a851fe75dd0d2555cdc3da1c7e66658c48f061d19898c0f4491dcdd",
+  "nativeImageSha256": "599b944e9fc84367dca6034d02b660aebfa3b8cc13d68eb6c5095901202f5d5b",
+  "bootstrap": [
+    {
+      "name": "logo",
+      "nativeOffset": "0x29bd9f",
+      "size": [
+        256,
+        256
+      ],
+      "rgbSha256": "6113c3f7f414fd2c452311146e0f1328067aa8c69e71df2e63bb6110ac8049f9"
+    },
+    {
+      "name": "ring",
+      "nativeOffset": "0x272e07",
+      "size": [
+        256,
+        256
+      ],
+      "rgbSha256": "aee4a04bfc279b0cc465382d45570b4f10e488060d9c2cebd9be76a5be646754"
+    }
+  ],
+  "pages": [
+    {
+      "file": "Art0.png",
+      "width": 2046,
+      "height": 2047
+    },
+    {
+      "file": "Art1.png",
+      "width": 948,
+      "height": 370
+    }
+  ],
+  "sprites": [
+    {
+      "name": "IMAGE_POWER_GLOW",
+      "page": 0,
+      "rect": [
+        2,
+        2,
+        1910,
+        201
+      ],
+      "scale": [
+        1.8725490196078431,
+        1.8785046728971964
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Additives",
+        "rect": [
+          1,
+          1,
+          956,
+          403
+        ],
+        "rows": 2,
+        "cols": 5,
+        "tableOffset": "0x26948f",
+        "score": 38391
+      }
+    },
+    {
+      "name": "IMAGE_GEM1",
+      "page": 0,
+      "rect": [
+        2,
+        207,
+        1500,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1,
+          1,
+          375,
+          300
+        ],
+        "rows": 4,
+        "cols": 5,
+        "tableOffset": "0x268e8f",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_WILDCARD_DESTROYER",
+      "page": 0,
+      "rect": [
+        2,
+        286,
+        1500,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell2",
+        "rect": [
+          603,
+          1,
+          375,
+          300
+        ],
+        "rows": 4,
+        "cols": 5,
+        "tableOffset": "0x2689df",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_EXPLOSION",
+      "page": 0,
+      "rect": [
+        2,
+        365,
+        1440,
+        71
+      ],
+      "scale": [
+        1.9189189189189189,
+        1.868421052631579
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell2",
+        "rect": [
+          603,
+          303,
+          356,
+          284
+        ],
+        "rows": 4,
+        "cols": 5,
+        "tableOffset": "0x268a0f",
+        "score": 5041
+      }
+    },
+    {
+      "name": "IMAGE_MAINMENU_BUTTONS",
+      "page": 0,
+      "rect": [
+        1506,
+        207,
+        498,
+        1155
+      ],
+      "scale": [
+        1.879245283018868,
+        1.8780487804878048
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          1,
+          1,
+          498,
+          925
+        ],
+        "rows": 4,
+        "cols": 1,
+        "tableOffset": "0x268a6f",
+        "score": 115038
+      }
+    },
+    {
+      "name": "IMAGE_SHARD",
+      "page": 0,
+      "rect": [
+        2,
+        440,
+        1046,
+        26
+      ],
+      "scale": [
+        1.8571428571428572,
+        1.8571428571428572
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          452,
+          840,
+          534,
+          53
+        ],
+        "rows": 2,
+        "cols": 20,
+        "tableOffset": "0x26912f",
+        "score": 676
+      }
+    },
+    {
+      "name": "IMAGE_FIRE_RING",
+      "page": 0,
+      "rect": [
+        2,
+        470,
+        1000,
+        100
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Extras",
+        "rect": [
+          1,
+          528,
+          1000,
+          100
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26939f",
+        "score": 100000
+      }
+    },
+    {
+      "name": "IMAGE_GEM_ADD",
+      "page": 0,
+      "rect": [
+        2,
+        1366,
+        750,
+        525
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Extras",
+        "rect": [
+          1,
+          1,
+          750,
+          525
+        ],
+        "rows": 7,
+        "cols": 10,
+        "tableOffset": "0x26936f",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM0",
+      "page": 0,
+      "rect": [
+        2,
+        1895,
+        750,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          378,
+          1,
+          375,
+          150
+        ],
+        "rows": 2,
+        "cols": 5,
+        "tableOffset": "0x268ebf",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM2",
+      "page": 0,
+      "rect": [
+        756,
+        1366,
+        750,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          378,
+          153,
+          375,
+          150
+        ],
+        "rows": 2,
+        "cols": 5,
+        "tableOffset": "0x268eef",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM3",
+      "page": 0,
+      "rect": [
+        756,
+        1445,
+        750,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1,
+          303,
+          375,
+          150
+        ],
+        "rows": 2,
+        "cols": 5,
+        "tableOffset": "0x268f1f",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM4",
+      "page": 0,
+      "rect": [
+        756,
+        1524,
+        750,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          378,
+          305,
+          375,
+          150
+        ],
+        "rows": 2,
+        "cols": 5,
+        "tableOffset": "0x268f4f",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM5",
+      "page": 0,
+      "rect": [
+        756,
+        1603,
+        750,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1,
+          455,
+          375,
+          150
+        ],
+        "rows": 2,
+        "cols": 5,
+        "tableOffset": "0x268f7f",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM6",
+      "page": 0,
+      "rect": [
+        756,
+        1682,
+        750,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          378,
+          457,
+          375,
+          150
+        ],
+        "rows": 2,
+        "cols": 5,
+        "tableOffset": "0x268faf",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM_ADD_WHITE",
+      "page": 0,
+      "rect": [
+        756,
+        1761,
+        750,
+        75
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Extras",
+        "rect": [
+          1,
+          760,
+          750,
+          75
+        ],
+        "rows": 1,
+        "cols": 10,
+        "tableOffset": "0x2693ff",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_GEM_LIGHTING",
+      "page": 0,
+      "rect": [
+        2,
+        574,
+        673,
+        523
+      ],
+      "scale": [
+        1.8694444444444445,
+        1.8678571428571429
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Additives",
+        "rect": [
+          1,
+          406,
+          673,
+          523
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x2694bf",
+        "score": 351979
+      }
+    },
+    {
+      "name": "IMAGE_BLACK_HOLE",
+      "page": 0,
+      "rect": [
+        756,
+        1840,
+        640,
+        128
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Extras",
+        "rect": [
+          1,
+          630,
+          640,
+          128
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x2693cf",
+        "score": 81920
+      }
+    },
+    {
+      "name": "IMAGE_GRID",
+      "page": 0,
+      "rect": [
+        679,
+        574,
+        600,
+        600
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell2",
+        "rect": [
+          1,
+          1,
+          600,
+          600
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26897f",
+        "score": 360000
+      }
+    },
+    {
+      "name": "IMAGE_SMALL_BUTTONS",
+      "page": 0,
+      "rect": [
+        1400,
+        1840,
+        591,
+        194
+      ],
+      "scale": [
+        1.8761904761904762,
+        1.8653846153846154
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell2",
+        "rect": [
+          1,
+          603,
+          591,
+          195
+        ],
+        "rows": 2,
+        "cols": 3,
+        "tableOffset": "0x2689af",
+        "score": 19109
+      }
+    },
+    {
+      "name": "IMAGE_MAINMENU_LOGO",
+      "page": 0,
+      "rect": [
+        2,
+        1178,
+        565,
+        144
+      ],
+      "scale": [
+        1.8770764119601329,
+        2.028169014084507
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell2",
+        "rect": [
+          1,
+          800,
+          565,
+          144
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268a3f",
+        "score": 81360
+      }
+    },
+    {
+      "name": "IMAGE_SPARKLE",
+      "page": 0,
+      "rect": [
+        2,
+        1326,
+        512,
+        36
+      ],
+      "scale": [
+        1.9444444444444444,
+        1.894736842105263
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Additives",
+        "rect": [
+          1,
+          931,
+          498,
+          36
+        ],
+        "rows": 1,
+        "cols": 14,
+        "tableOffset": "0x2694ef",
+        "score": 1260
+      }
+    },
+    {
+      "name": "IMAGE_PUZZLE_BUTTON",
+      "page": 0,
+      "rect": [
+        1510,
+        1366,
+        498,
+        231
+      ],
+      "scale": [
+        1.879245283018868,
+        1.8780487804878048
+      ],
+      "source": {
+        "reference": "ButtonRed.png",
+        "sourceSize": [
+          482,
+          215
+        ],
+        "padding": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "IMAGE_GEM0_SHRINK",
+      "page": 0,
+      "rect": [
+        1052,
+        440,
+        444,
+        75
+      ],
+      "scale": [
+        1.85,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1,
+          609,
+          449,
+          75
+        ],
+        "rows": 1,
+        "cols": 6,
+        "tableOffset": "0x268fdf",
+        "score": 5550
+      }
+    },
+    {
+      "name": "IMAGE_GEM1_SHRINK",
+      "page": 0,
+      "rect": [
+        1510,
+        1601,
+        444,
+        75
+      ],
+      "scale": [
+        1.85,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          452,
+          609,
+          449,
+          75
+        ],
+        "rows": 1,
+        "cols": 6,
+        "tableOffset": "0x26900f",
+        "score": 5550
+      }
+    },
+    {
+      "name": "IMAGE_GEM2_SHRINK",
+      "page": 0,
+      "rect": [
+        1510,
+        1680,
+        444,
+        75
+      ],
+      "scale": [
+        1.85,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1,
+          686,
+          449,
+          75
+        ],
+        "rows": 1,
+        "cols": 6,
+        "tableOffset": "0x26903f",
+        "score": 5550
+      }
+    },
+    {
+      "name": "IMAGE_GEM3_SHRINK",
+      "page": 0,
+      "rect": [
+        1510,
+        1759,
+        444,
+        75
+      ],
+      "scale": [
+        1.85,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          452,
+          686,
+          449,
+          75
+        ],
+        "rows": 1,
+        "cols": 6,
+        "tableOffset": "0x26906f",
+        "score": 5550
+      }
+    },
+    {
+      "name": "IMAGE_GEM4_SHRINK",
+      "page": 0,
+      "rect": [
+        571,
+        1178,
+        444,
+        75
+      ],
+      "scale": [
+        1.85,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1,
+          763,
+          449,
+          75
+        ],
+        "rows": 1,
+        "cols": 6,
+        "tableOffset": "0x26909f",
+        "score": 5550
+      }
+    },
+    {
+      "name": "IMAGE_GEM5_SHRINK",
+      "page": 0,
+      "rect": [
+        571,
+        1257,
+        444,
+        75
+      ],
+      "scale": [
+        1.85,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          452,
+          763,
+          449,
+          75
+        ],
+        "rows": 1,
+        "cols": 6,
+        "tableOffset": "0x2690cf",
+        "score": 5550
+      }
+    },
+    {
+      "name": "IMAGE_GEM6_SHRINK",
+      "page": 0,
+      "rect": [
+        1019,
+        1178,
+        444,
+        75
+      ],
+      "scale": [
+        1.85,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1,
+          840,
+          449,
+          75
+        ],
+        "rows": 1,
+        "cols": 6,
+        "tableOffset": "0x2690ff",
+        "score": 5550
+      }
+    },
+    {
+      "name": "IMAGE_MAINMENU_BUTTON_RING",
+      "page": 1,
+      "rect": [
+        2,
+        2,
+        438,
+        165
+      ],
+      "scale": [
+        1.8798283261802575,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          501,
+          1,
+          438,
+          165
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268a9f",
+        "score": 72270
+      }
+    },
+    {
+      "name": "IMAGE_ALERT_BG",
+      "page": 1,
+      "rect": [
+        444,
+        2,
+        273,
+        273
+      ],
+      "scale": [
+        1.6851851851851851,
+        1.6851851851851851
+      ],
+      "source": {
+        "tier": 540,
+        "parent": "Shell",
+        "rect": [
+          611,
+          1,
+          273,
+          273
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26bb8f",
+        "score": 74529
+      }
+    },
+    {
+      "name": "IMAGE_BTN_SQUARE_RING",
+      "page": 1,
+      "rect": [
+        2,
+        171,
+        231,
+        110
+      ],
+      "scale": [
+        1.686131386861314,
+        1.6923076923076923
+      ],
+      "source": {
+        "tier": 540,
+        "parent": "Shell",
+        "rect": [
+          643,
+          578,
+          231,
+          110
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26bc7f",
+        "score": 25410
+      }
+    },
+    {
+      "name": "IMAGE_SMALL_BUTTON_RING",
+      "page": 1,
+      "rect": [
+        721,
+        2,
+        225,
+        124
+      ],
+      "scale": [
+        1.875,
+        1.878787878787879
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          501,
+          286,
+          225,
+          124
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268aff",
+        "score": 27900
+      }
+    },
+    {
+      "name": "IMAGE_ACTION_SHEET_BG",
+      "page": 1,
+      "rect": [
+        237,
+        171,
+        197,
+        197
+      ],
+      "scale": [
+        1.6837606837606838,
+        1.6837606837606838
+      ],
+      "source": {
+        "tier": 540,
+        "parent": "Shell",
+        "rect": [
+          511,
+          815,
+          197,
+          197
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26bc4f",
+        "score": 38809
+      }
+    },
+    {
+      "name": "IMAGE_HELP_INDICATOR",
+      "page": 0,
+      "rect": [
+        1283,
+        519,
+        172,
+        125
+      ],
+      "scale": [
+        1.6862745098039216,
+        1.6891891891891893
+      ],
+      "source": {
+        "tier": 540,
+        "parent": "Game",
+        "rect": [
+          748,
+          415,
+          172,
+          125
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26c30f",
+        "score": 21500
+      }
+    },
+    {
+      "name": "IMAGE_BLACK_HOLE_COVER",
+      "page": 0,
+      "rect": [
+        1916,
+        2,
+        128,
+        128
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Extras",
+        "rect": [
+          753,
+          1,
+          128,
+          128
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26942f",
+        "score": 16384
+      }
+    },
+    {
+      "name": "IMAGE_POPCAP_BUTTON",
+      "page": 0,
+      "rect": [
+        1283,
+        648,
+        128,
+        128
+      ],
+      "scale": [
+        2.909090909090909,
+        2.909090909090909
+      ],
+      "source": {
+        "reference": "POPCAP2007.png",
+        "sourceSize": [
+          1152,
+          1152
+        ],
+        "packagedSize": [
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "name": "IMAGE_TUNNEL_END",
+      "page": 0,
+      "rect": [
+        1283,
+        780,
+        128,
+        128
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Extras",
+        "rect": [
+          883,
+          1,
+          128,
+          128
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26945f",
+        "score": 16384
+      }
+    },
+    {
+      "name": "IMAGE_PAUSE_BUTTON_RING",
+      "page": 0,
+      "rect": [
+        1283,
+        912,
+        124,
+        123
+      ],
+      "scale": [
+        1.878787878787879,
+        1.8923076923076922
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          874,
+          286,
+          124,
+          123
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268b5f",
+        "score": 15252
+      }
+    },
+    {
+      "name": "IMAGE_BIGSTAR",
+      "page": 0,
+      "rect": [
+        1019,
+        1257,
+        105,
+        105
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Additives",
+        "rect": [
+          676,
+          406,
+          105,
+          105
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26951f",
+        "score": 11025
+      }
+    },
+    {
+      "name": "IMAGE_PAUSE_BUTTON_PAUSE",
+      "page": 0,
+      "rect": [
+        1128,
+        1257,
+        98,
+        98
+      ],
+      "scale": [
+        1.8846153846153846,
+        1.8846153846153846
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          501,
+          412,
+          98,
+          98
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268bbf",
+        "score": 9604
+      }
+    },
+    {
+      "name": "IMAGE_PAUSE_BUTTON_PLAY",
+      "page": 0,
+      "rect": [
+        1230,
+        1257,
+        98,
+        98
+      ],
+      "scale": [
+        1.8846153846153846,
+        1.8846153846153846
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          601,
+          412,
+          98,
+          98
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268bef",
+        "score": 9604
+      }
+    },
+    {
+      "name": "IMAGE_SLIDER_BALL_RING",
+      "page": 0,
+      "rect": [
+        1332,
+        1257,
+        98,
+        98
+      ],
+      "scale": [
+        1.8846153846153846,
+        1.8846153846153846
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          701,
+          432,
+          98,
+          98
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268c1f",
+        "score": 9604
+      }
+    },
+    {
+      "name": "IMAGE_HELP_ARROW",
+      "page": 0,
+      "rect": [
+        2,
+        1974,
+        89,
+        71
+      ],
+      "scale": [
+        1.8936170212765957,
+        1.868421052631579
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          755,
+          1,
+          89,
+          71
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26915f",
+        "score": 6319
+      }
+    },
+    {
+      "name": "IMAGE_OPTIONS_BUTTON",
+      "page": 0,
+      "rect": [
+        1415,
+        648,
+        83,
+        83
+      ],
+      "scale": [
+        1.8863636363636365,
+        1.8863636363636365
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          801,
+          517,
+          83,
+          83
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268c7f",
+        "score": 6889
+      }
+    },
+    {
+      "name": "IMAGE_SELECT",
+      "page": 0,
+      "rect": [
+        1415,
+        735,
+        75,
+        75
+      ],
+      "scale": [
+        1.9230769230769231,
+        1.9230769230769231
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          939,
+          1,
+          75,
+          75
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x2691bf",
+        "score": 5625
+      }
+    },
+    {
+      "name": "IMAGE_INFINITY",
+      "page": 0,
+      "rect": [
+        1434,
+        1257,
+        66,
+        40
+      ],
+      "scale": [
+        1.8857142857142857,
+        1.9047619047619047
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          846,
+          69,
+          66,
+          40
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x2691ef",
+        "score": 2640
+      }
+    },
+    {
+      "name": "IMAGE_ARROW_RIGHT",
+      "page": 0,
+      "rect": [
+        1434,
+        1301,
+        60,
+        33
+      ],
+      "scale": [
+        1.875,
+        1.9411764705882353
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          941,
+          117,
+          60,
+          33
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268d3f",
+        "score": 1980
+      }
+    },
+    {
+      "name": "IMAGE_ARROW_UP",
+      "page": 0,
+      "rect": [
+        2012,
+        134,
+        30,
+        60
+      ],
+      "scale": [
+        1.7647058823529411,
+        1.7647058823529411
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          980,
+          411,
+          30,
+          60
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268d6f",
+        "score": 1800
+      }
+    },
+    {
+      "name": "IMAGE_CHECKBOX_CHECKED",
+      "page": 0,
+      "rect": [
+        1446,
+        365,
+        56,
+        56
+      ],
+      "scale": [
+        1.8666666666666667,
+        1.8666666666666667
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          941,
+          1,
+          56,
+          56
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268caf",
+        "score": 3136
+      }
+    },
+    {
+      "name": "IMAGE_CHECKBOX_UNCHECKED",
+      "page": 0,
+      "rect": [
+        1916,
+        134,
+        56,
+        56
+      ],
+      "scale": [
+        1.8666666666666667,
+        1.8666666666666667
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          801,
+          432,
+          56,
+          56
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268d0f",
+        "score": 3136
+      }
+    },
+    {
+      "name": "IMAGE_SLIDER_BALL",
+      "page": 0,
+      "rect": [
+        95,
+        1974,
+        56,
+        56
+      ],
+      "scale": [
+        1.8666666666666667,
+        1.8666666666666667
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          941,
+          59,
+          56,
+          56
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268cdf",
+        "score": 3136
+      }
+    },
+    {
+      "name": "IMAGE_FRAME_CHIP_WARN_HORIZ",
+      "page": 0,
+      "rect": [
+        1498,
+        1301,
+        3,
+        55
+      ],
+      "scale": [
+        3.0,
+        1.896551724137931
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Additives",
+        "rect": [
+          1016,
+          1,
+          3,
+          55
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26957f",
+        "score": 165
+      }
+    },
+    {
+      "name": "IMAGE_FRAME_CHIP_WARN_VERT",
+      "page": 0,
+      "rect": [
+        1128,
+        1359,
+        55,
+        3
+      ],
+      "scale": [
+        1.896551724137931,
+        3.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Additives",
+        "rect": [
+          959,
+          1,
+          55,
+          3
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26954f",
+        "score": 165
+      }
+    },
+    {
+      "name": "IMAGE_SLIDER_RING",
+      "page": 0,
+      "rect": [
+        518,
+        1326,
+        45,
+        30
+      ],
+      "scale": [
+        1.875,
+        1.875
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          625,
+          512,
+          45,
+          30
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268dcf",
+        "score": 1350
+      }
+    },
+    {
+      "name": "IMAGE_BAR_HORZ_TOP",
+      "page": 0,
+      "rect": [
+        1006,
+        519,
+        18,
+        40
+      ],
+      "scale": [
+        2.0,
+        1.9047619047619047
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          914,
+          69,
+          18,
+          40
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26921f",
+        "score": 720
+      }
+    },
+    {
+      "name": "IMAGE_BAR_VERT_TOP",
+      "page": 0,
+      "rect": [
+        1006,
+        470,
+        40,
+        18
+      ],
+      "scale": [
+        1.9047619047619047,
+        2.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          755,
+          74,
+          40,
+          18
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26924f",
+        "score": 720
+      }
+    },
+    {
+      "name": "IMAGE_BAR_HORZ",
+      "page": 0,
+      "rect": [
+        1494,
+        735,
+        4,
+        40
+      ],
+      "scale": [
+        2.0,
+        1.9047619047619047
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1016,
+          1,
+          4,
+          40
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26927f",
+        "score": 160
+      }
+    },
+    {
+      "name": "IMAGE_BAR_VERT",
+      "page": 0,
+      "rect": [
+        1916,
+        198,
+        40,
+        4
+      ],
+      "scale": [
+        1.9047619047619047,
+        2.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          797,
+          74,
+          40,
+          4
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x2692af",
+        "score": 160
+      }
+    },
+    {
+      "name": "IMAGE_BAR_HORZ_SHADOW",
+      "page": 0,
+      "rect": [
+        1494,
+        779,
+        4,
+        38
+      ],
+      "scale": [
+        2.0,
+        1.9
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          1016,
+          43,
+          4,
+          38
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x2692df",
+        "score": 152
+      }
+    },
+    {
+      "name": "IMAGE_HELP_INDICATOR_ARROW",
+      "page": 0,
+      "rect": [
+        2008,
+        198,
+        36,
+        36
+      ],
+      "scale": [
+        1.894736842105263,
+        1.894736842105263
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          980,
+          514,
+          36,
+          36
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268dff",
+        "score": 1296
+      }
+    },
+    {
+      "name": "IMAGE_FRAME_CHIP_HORIZ",
+      "page": 0,
+      "rect": [
+        1006,
+        492,
+        3,
+        23
+      ],
+      "scale": [
+        3.0,
+        1.9166666666666667
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          934,
+          69,
+          3,
+          23
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26930f",
+        "score": 69
+      }
+    },
+    {
+      "name": "IMAGE_FRAME_CHIP_VERT",
+      "page": 0,
+      "rect": [
+        1187,
+        1359,
+        23,
+        3
+      ],
+      "scale": [
+        1.9166666666666667,
+        3.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Game",
+        "rect": [
+          939,
+          78,
+          23,
+          3
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x26933f",
+        "score": 69
+      }
+    },
+    {
+      "name": "IMAGE_SLIDER_FILL",
+      "page": 0,
+      "rect": [
+        1013,
+        492,
+        4,
+        19
+      ],
+      "scale": [
+        2.0,
+        1.9
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          1015,
+          1,
+          4,
+          19
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268e5f",
+        "score": 76
+      }
+    },
+    {
+      "name": "IMAGE_SCROLL_INDICATOR",
+      "page": 0,
+      "rect": [
+        1028,
+        492,
+        14,
+        14
+      ],
+      "scale": [
+        2.0,
+        2.0
+      ],
+      "source": {
+        "tier": 600,
+        "parent": "Shell",
+        "rect": [
+          999,
+          1,
+          14,
+          14
+        ],
+        "rows": 1,
+        "cols": 1,
+        "tableOffset": "0x268e2f",
+        "score": 196
+      }
+    }
+  ],
+  "backgrounds": [
+    {
+      "file": "backdrops/landscape1h.jpg",
+      "source": "assets/images600/backdrops/landscape1h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "109109a74b9f2e9efb03d4999bc9764a07943ae2186d31c9dff1bb8fd89131c9"
+    },
+    {
+      "file": "backdrops/landscape1v.jpg",
+      "source": "assets/images600/backdrops/landscape1v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "e0a2c358a58a0edd463ccb6976002f45d1be2a42b861185e4249476113a328b0"
+    },
+    {
+      "file": "backdrops/landscape2h.jpg",
+      "source": "assets/images600/backdrops/landscape2h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "d173996707150a460680157ae32225f31bb914b581728270caf7f594ca6db4e0"
+    },
+    {
+      "file": "backdrops/landscape2v.jpg",
+      "source": "assets/images600/backdrops/landscape2v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "b45bf3830c635cb85d0f9b3eb3990af9b5c0fb8c4433bb71c7e89c811c85daac"
+    },
+    {
+      "file": "backdrops/landscape3h.jpg",
+      "source": "assets/images600/backdrops/landscape3h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "3a7fa810450862f1513e6bbe57983d378bd9833c14aa2d2e5926f36629a49410"
+    },
+    {
+      "file": "backdrops/landscape3v.jpg",
+      "source": "assets/images600/backdrops/landscape3v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "9e15fd44482e27637890d8cc26e868b66a82a1a26b9eb98d0c05b65ccd1b8dc5"
+    },
+    {
+      "file": "backdrops/landscape4h.jpg",
+      "source": "assets/images600/backdrops/landscape4h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "3f4d90e0bb6960d5e9f68953d3bfc2da2814ee8228db9664aef70f3af53e1c1a"
+    },
+    {
+      "file": "backdrops/landscape4v.jpg",
+      "source": "assets/images600/backdrops/landscape4v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "4d4169c4832407e6855c7451d3393db82ff61913ba84c600b4b83d5354111978"
+    },
+    {
+      "file": "backdrops/landscape5h.jpg",
+      "source": "assets/images600/backdrops/landscape5h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "d35ac4f8fe48ae23d2547104de0098ff6d7b5326b036b69d46a8cf809fdb04f3"
+    },
+    {
+      "file": "backdrops/landscape5v.jpg",
+      "source": "assets/images600/backdrops/landscape5v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "7e158b68a033fdc2265f0ea7af1b19baf4806836f356a9a95faa2ced1fd9435e"
+    },
+    {
+      "file": "backdrops/landscape6h.jpg",
+      "source": "assets/images600/backdrops/landscape6h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "41fe763d4194acb828356f7e2753c6916ecc6dfff1a8add3865ec5cbafafb578"
+    },
+    {
+      "file": "backdrops/landscape6v.jpg",
+      "source": "assets/images600/backdrops/landscape6v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "3d861af0c427abafbf7cfbcdc92a70d230261b14494e1c04b303326fb5e55d11"
+    },
+    {
+      "file": "backdrops/landscape7h.jpg",
+      "source": "assets/images600/backdrops/landscape7h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "605d73d5850b2af56ed7fc585f63a86743b9c54c2956205b5da3d2a4152a5528"
+    },
+    {
+      "file": "backdrops/landscape7v.jpg",
+      "source": "assets/images600/backdrops/landscape7v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "2a0b5a66f9cd0825d9c118d082d79fbd7c9b9807b502a11a88468454dcd216d2"
+    },
+    {
+      "file": "backdrops/landscape8h.jpg",
+      "source": "assets/images600/backdrops/landscape8h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "f105a3a7d19be226c8f2b3ede1b56ee9f40f3dab430d2cc60b678d78c2b842ab"
+    },
+    {
+      "file": "backdrops/landscape8v.jpg",
+      "source": "assets/images600/backdrops/landscape8v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "370e9023b4469be2377aaa87b36427fccd2f38602196260029a65bc558d0099f"
+    },
+    {
+      "file": "backdrops/landscape9h.jpg",
+      "source": "assets/images600/backdrops/landscape9h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "18bc4729c20a3b551fe2b3b9143d60742d47e1f79bc8e6da69b091b5b7bfcf59"
+    },
+    {
+      "file": "backdrops/landscape9v.jpg",
+      "source": "assets/images600/backdrops/landscape9v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "b35c6034eeb036a794e165ef299f48a186e25c75cb3841fec94c5f343bd6e146"
+    },
+    {
+      "file": "backdrops/landscape10h.jpg",
+      "source": "assets/images600/backdrops/landscape10h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "273b250fad4dc274788cdfdaa108e22d79aae7ad2b4147f6bb5107bcc1c2fec9"
+    },
+    {
+      "file": "backdrops/landscape10v.jpg",
+      "source": "assets/images600/backdrops/landscape10v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "d8b371a262ac8a880a9e364b648cd0362147eee2ddca4eac6b75a810e7c7cc86"
+    },
+    {
+      "file": "backdrops/landscape11h.jpg",
+      "source": "assets/images600/backdrops/landscape11h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "b0ba9fd92cc9d7560b9bf4b7f895e4b0f5d1ad0cd6ea069981671f68c8c4a59b"
+    },
+    {
+      "file": "backdrops/landscape11v.jpg",
+      "source": "assets/images600/backdrops/landscape11v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "1cd432c555e4523b59c95ae0d35c8141b2e76544b32c391b6bd5ad969573ce63"
+    },
+    {
+      "file": "backdrops/landscape12h.jpg",
+      "source": "assets/images600/backdrops/landscape12h.jpg",
+      "size": [
+        1024,
+        600
+      ],
+      "sha256": "15fe82748cdaabdd505ad8735a8008f10493c37c9b673389d805150f6e601459"
+    },
+    {
+      "file": "backdrops/landscape12v.jpg",
+      "source": "assets/images600/backdrops/landscape12v.jpg",
+      "size": [
+        600,
+        1024
+      ],
+      "sha256": "b55206c6d3503150403f7844bae058c26b2cda96a0f865879e6b96940f20c372"
+    },
+    {
+      "file": "backdrops/bkg.jpg",
+      "source": "assets/images/bkg.jpg",
+      "size": [
+        480,
+        320
+      ],
+      "sha256": "73233ca33d106dbb8616027fd0e6b46f0dcd84bdda89a4cbc53479fac964a45d"
+    },
+    {
+      "file": "backdrops/vbkg.jpg",
+      "source": "assets/images/vbkg.jpg",
+      "size": [
+        320,
+        480
+      ],
+      "sha256": "9c71be1eca3ed5f49f55edc6e3a8c1b2a1f811b76045f1fbaf9630cd595de40d"
+    }
+  ],
+  "exclusions": [
+    "fonts",
+    "audio",
+    "Blitz",
+    "IMAGE_GAME_OVER"
+  ]
+}

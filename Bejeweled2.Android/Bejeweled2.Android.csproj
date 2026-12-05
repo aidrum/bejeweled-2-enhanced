@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Bejeweled2.Android</RootNamespace>
+    <AssemblyName>Bejeweled2</AssemblyName>
+    <ApplicationId>com.aidrum.bejeweled2</ApplicationId>
+    <ApplicationTitle>Bejeweled 2</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidStoreUncompressedFileExtensions>.png;.jpg;.gif;.wav;.it</AndroidStoreUncompressedFileExtensions>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <!-- Use managed JNI registration: generated LLVM callbacks left Activity
+         n_onCreate unregistered on the tested .NET10/API36.1 runtime. -->
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+    <PublishTrimmed>false</PublishTrimmed>
+    <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == '' And Exists('C:\Program Files\Java\jdk-21')">C:\Program Files\Java\jdk-21</JavaSdkDirectory>
+    <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == '' And Exists('$(LOCALAPPDATA)\Android\Sdk')">$(LOCALAPPDATA)\Android\Sdk</AndroidSdkDirectory>
+    <AndroidKeyStore Condition="Exists('../.re/android-debug.keystore')">true</AndroidKeyStore>
+    <AndroidSigningKeyStore Condition="'$(AndroidKeyStore)' == 'true'">$(MSBuildProjectDirectory)\..\.re\android-debug.keystore</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias Condition="'$(AndroidKeyStore)' == 'true'">androiddebugkey</AndroidSigningKeyAlias>
+    <AndroidSigningStorePass Condition="'$(AndroidKeyStore)' == 'true'">android</AndroidSigningStorePass>
+    <AndroidSigningKeyPass Condition="'$(AndroidKeyStore)' == 'true'">android</AndroidSigningKeyPass>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Android" Version="3.8.4.1" />
+    <ProjectReference Include="../Bejeweled2/Bejeweled2.csproj" />
+    <AndroidAsset Include="../Bejeweled2/Content/**" Link="Content/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidNativeLibrary Include="../.re/native-music/android/arm64-v8a/libopenmpt.so" Abi="arm64-v8a" />
+    <AndroidNativeLibrary Include="../.re/native-music/android/armeabi-v7a/libopenmpt.so" Abi="armeabi-v7a" />
+    <AndroidNativeLibrary Include="../.re/native-music/android/x86_64/libopenmpt.so" Abi="x86_64" />
+    <AndroidAsset Include="../licenses/**" Link="licenses/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="CheckTrackerRuntime" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('../.re/native-music/android/armeabi-v7a/libopenmpt.so') Or !Exists('../.re/native-music/android/arm64-v8a/libopenmpt.so') Or !Exists('../.re/native-music/android/x86_64/libopenmpt.so')" Text="Prepare Android tracker music: powershell -File tools/prepare-music-native.ps1 -BuildAndroid" />
+  </Target>
+</Project>

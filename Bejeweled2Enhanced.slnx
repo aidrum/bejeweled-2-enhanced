@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Bejeweled2.Core/Bejeweled2.Core.csproj" />
+  <Project Path="SexyFramework/SexyFramework.csproj" />
+  <Project Path="Bejeweled2/Bejeweled2.csproj" />
+  <Project Path="Bejeweled2.Desktop/Bejeweled2.Desktop.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Bejeweled2.Parity/Bejeweled2.Parity.csproj" />
+    <Project Path="tests/Bejeweled2.UpdateChecks/Bejeweled2.UpdateChecks.csproj" />
+  </Folder>
+</Solution>

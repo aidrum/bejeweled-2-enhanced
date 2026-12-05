@@ -1,0 +1,25 @@
+<Properties>
+
+	<!-- from skaven:
+	The song offsets are as follows (base10, hex):
+	000 (00) - Break/Mute
+	002 (02) - Main in-game loop
+	182 (B6) - Main Menu theme
+	197 (C5) - Game Start / intro
+	199 (C7) - Level Complete
+	201 (C9) - Game Loading
+	215 (D7) - Final Destination (game complete song)
+	-->
+
+	<Integer id=MUSICOFFSET_MAIN>			0x02</Integer>
+	<Integer id=MUSICOFFSET_HIGH_SCORES>	0x7A</Integer>
+	<Integer id=MUSICOFFSET_MAIN_MENU>		0xB6</Integer>
+	<Integer id=MUSICOFFSET_GET_READY>		0xC5</Integer>
+	<Integer id=MUSICOFFSET_ACTION>			0x7A</Integer>
+	<Integer id=MUSICOFFSET_LOADING>		0xC9</Integer>
+	<Integer id=MUSICOFFSET_LEVEL_CLEAR>	0xC7</Integer>
+	<Integer id=MUSICOFFSET_(finale_name)>	0xD7</Integer>
+	
+	<Integer id=MUSIC_FINALE_DELAY>		500</Integer>
+
+</Properties>

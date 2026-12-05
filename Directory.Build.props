@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Port release version, separate from the original iOS 1.5.2(126). -->
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,36 @@
+<Music>
+
+<!-- These events are always processed first -->
+
+  <DefaultEvents>
+    <Event Name="FadeOut" Volume="b+0,1,0.01,1,~###         ~#########" />
+    <Event Name="FadeIn" Volume="b+0,1,0.015,1,####         ~~###" />
+  </DefaultEvents>
+  
+  <Song Name="LoadingScreen" File="music\Bejeweled3_suite.it" Offset="02" >
+    <Event Name="Switch" RowSync="0,16,32,48,64,80,96,112" Offset="04" />
+  </Song>
+  
+  <Song Name="MainMenu" File="music\Bejeweled3_suite.it" Offset="04" >
+  </Song>
+
+  <Song Name="Classic" File="music\Bejeweled3_suite.it" Offset="29" >        
+  </Song>
+
+  <Song Name="Zen" File="music\Bejeweled3_suite.it" Offset="48" >
+  </Song>
+  
+<!-- For Blitz we go from a tempo of 110 to 150 over one minute, and scale the volume up for tracks 17 to 20 -->
+<!-- offset 12 = techno, offset 19 = orchestral -->
+
+  <Song Name="Blitz" File="music\Bejeweled3_suite.it" Offset="12" >    
+    <Event Name="Play" Volume="b+0,1,0,1,#### %#### o}###       0~###" Tracks="17,18" />
+    <Event Name="Break" RowSync="0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124" />
+  </Song>
+
+<!-- The Blitz End Fanfare is at offset 17 -->
+
+  <Song Name="Blitz_end" File="music\Bejeweled3_suite.it" Offset="17" >  
+  </Song>
+
+</Music>

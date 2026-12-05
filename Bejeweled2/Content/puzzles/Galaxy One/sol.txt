@@ -1,0 +1,8 @@
+Solution: C:\GameSrc\cpp\WinBej2\puzzles\Galaxy One\tutorial8.sol
+Start State: 2
+
+:0
+:1
+    [3C] 4,7 to 3,7 - 0
+:2
+    [3C] 4,7 to 3,7 - 1

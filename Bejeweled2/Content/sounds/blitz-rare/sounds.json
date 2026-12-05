@@ -1,0 +1,102 @@
+{
+  "LC4CATSIN": {
+    "file": "LC_4CatsIn.wav",
+    "sourceSha256": "b826f7ad7e5041911ff265331fd7502170847a5dd2f10f46396594a434f82789"
+  },
+  "LC4CATSOUT": {
+    "file": "LC_4CatsOut.wav",
+    "sourceSha256": "8e88f76aa66b55def80d05f3a5775ea4bf9d369dee944cf4c37b96aadc5f95b2"
+  },
+  "LCCANCEL": {
+    "file": "LC_Cancel.wav",
+    "sourceSha256": "1b5a15ce90821c5469e17b6aaeedcfc92fb923753f771d933b1684ed905f0f7e"
+  },
+  "LCHARVEST": {
+    "file": "LC_Harvest.wav",
+    "sourceSha256": "4a1f33e9314de8076cd899f716a0fabd203ef7d9cc9abe5fa33d207f119956ef"
+  },
+  "LCLASEREXPLODE": {
+    "file": "LC_LaserExplode.wav",
+    "sourceSha256": "fd6bb8ee92885bbd33199d778de04555f6bed0c0ea98a4044233528208009224"
+  },
+  "LCLASERSHOT": {
+    "file": "LC_LaserShot.wav",
+    "sourceSha256": "dd378f8484bd94b4cb3fc42a8dfe719ae3a04aa59b38e6a829a19084ae51b7da"
+  },
+  "LCMINICAT01": {
+    "file": "LC_MiniCat_01.wav",
+    "sourceSha256": "c5033cd67cc590e574b07ffaf3558d59d68615ada4072b599f7ba058ac4e7cd6"
+  },
+  "LCMINICAT02": {
+    "file": "LC_MiniCat_02.wav",
+    "sourceSha256": "713ee0614982f73b000671ff41ea46945640cf8c0338814a04a66a43ec71afa1"
+  },
+  "LCMINICAT03": {
+    "file": "LC_MiniCat_03.wav",
+    "sourceSha256": "4baf0e7b1eb9b306d8b40f0f1d911aee235dab65e03aaf9af659ec591b37f8ae"
+  },
+  "LCRECEIVE": {
+    "file": "LC_Receive.wav",
+    "sourceSha256": "b0257bc32de11ceafa1f3cb6970c5284b9d2303389e1e6cf75e63bdd622c2790"
+  },
+  "LCSPINDOWN": {
+    "file": "LC_SpinDown.wav",
+    "sourceSha256": "48f6dc66b68925555b83b9b21e9d91d87aac71b5893fde0619fc19776d84c4f7"
+  },
+  "LCSPININTRO": {
+    "file": "LC_SpinIntro.wav",
+    "sourceSha256": "f312b55f2cbbc565970ea760c432ffd227a67795d614afe8b9e3d82ab5301dca"
+  },
+  "LCSPINUP": {
+    "file": "LC_SpinUp.wav",
+    "sourceSha256": "935bf2a52fbfc387eb61bfe8d5d8853b77abfcd1c419ac81de0a0db1ddd0da03"
+  },
+  "MOONSTONEAPPEARS": {
+    "file": "moonstone_appears.wav",
+    "sourceSha256": "3d6f9c5bfc9a1d326e17eacd2a009969df2ce14472d7c79d4168c56ab7cb7db4"
+  },
+  "MOONSTONEHARVEST": {
+    "file": "moonstone_harvest.wav",
+    "sourceSha256": "156c9ab92c10384851c11de4f233f4124247af41ff974c880dd4ef73b4712714"
+  },
+  "PHOENIXBABY": {
+    "file": "PhoenixBaby.wav",
+    "sourceSha256": "3a16e5500d3c2b6e2f15b7241952f07261bc3a5c5558531eb21bb7e6d8c04ddf"
+  },
+  "PHOENIXCATCH": {
+    "file": "PhoenixCatch.wav",
+    "sourceSha256": "0f8eb8d3cfa72c1581d01972122517c0293ebfd47eab42bc4935a322ba69ad89"
+  },
+  "PHOENIXFIREBALL": {
+    "file": "PhoenixFireball.wav",
+    "sourceSha256": "0b84d8cfe9ad3fa0c792088f43edd5297232c19b99a0f1f04e170b8e2be8a710"
+  },
+  "PHOENIXFLARE": {
+    "file": "PhoenixFlare.wav",
+    "sourceSha256": "986a86b48a8c053237e071c987f87ac2de0d9654241f0bd9aacc4e7faed061e2"
+  },
+  "PHOENIXGEMDROP": {
+    "file": "PhoenixGemDrop.wav",
+    "sourceSha256": "434ea1c1360edd11694848e2f645cdfdc3b79e9beadeb8ca23b577316efec64f"
+  },
+  "PHOENIXHARVEST": {
+    "file": "PhoenixHarvest.wav",
+    "sourceSha256": "7c6df057f4644f9adcb2e7ea795f039abac0b977b843981631d77c1ecb29471b"
+  },
+  "PHOENIXIMPACT": {
+    "file": "PhoenixImpact.wav",
+    "sourceSha256": "97d0888acf5338fd148f25493a7c1a155870ee6c6945724753d54d6f8360804d"
+  },
+  "PHOENIXRECEIVE": {
+    "file": "PhoenixReceive.wav",
+    "sourceSha256": "669996eeea56533d5e8474404f6080d04936e6104669cf562ce55db2a8de5e7e"
+  },
+  "PHOENIXWINK": {
+    "file": "PhoenixWink.wav",
+    "sourceSha256": "dddde2279e196c889eb2a6c94d552ceb4c9e42166b389bd03c5be23fad3af70c"
+  },
+  "PRISTIGEFULL": {
+    "file": "Pristige_full.wav",
+    "sourceSha256": "b6a58c7798477f322b28bec25de891879e8afea84ea7a4e2e5bc578cc26c29e0"
+  }
+}

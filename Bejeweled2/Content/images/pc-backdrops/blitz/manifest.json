@@ -1,0 +1,50 @@
+[
+  {
+    "name": "blitz_1.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "344efc75b6cf85303a8f8ca6750397f53893425efa78429f933ac954dc924143"
+  },
+  {
+    "name": "blitz_2.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "1fb76bf6f01e1dd30c769f2114493778edc337f8d9173c2c664e917220cb2123"
+  },
+  {
+    "name": "blitz_3.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "e61fda7712aa5715ca1fb925c313c952650fbc36588df09a9b77531feaf15aa0"
+  },
+  {
+    "name": "blitz_4.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "4bef006d51efd163b76618b5179b70bd503361feb0d8ceec37bcc6951d99296d"
+  },
+  {
+    "name": "blitz_5.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "1bb1f2cb88738c92c2b2fe787e883f9a079bf76e0e6e64ce2224042d8adf619e"
+  },
+  {
+    "name": "blitz_6.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "3c98761ee3769f172f9a7b8147f904ee82bcde714e2840ad642bf2335f0e7459"
+  },
+  {
+    "name": "blitz_7.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "b5339227d177f74ac6600abd3a20f8f94c5072d0f8aa8f6282edef007cadfaa6"
+  },
+  {
+    "name": "blitz_8.png",
+    "width": 1229,
+    "height": 768,
+    "sha256": "285a5e0029ad63b9691bff5a14828902ef5b1cf8ad0f7e068ef5f5665a7ca409"
+  }
+]

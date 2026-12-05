@@ -1,0 +1,13 @@
+/references
+/.re
+bin/
+obj/
+.vs/
+/decompilation
+*.user
+/app-icons
+/distribution/out/
+.idea/
+/docs
+/tools
+/tests
