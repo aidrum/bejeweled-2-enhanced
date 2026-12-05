@@ -23,8 +23,8 @@ env:
   DOTNET_NOLOGO: 'true'
   DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
   # The build number: the Android versionCode and iOS CFBundleVersion, and the last part of the version
-  # (<Version>.<n>, distribution/app_info.sh), so every build installs as an update, including through
-  # AltStore / SideStore.
+  # (<Version>.<n>, distribution/app_info.sh). Android's displayed versionName
+  # stays at the unsuffixed <Version>; versionCode identifies newer builds.
   BUILD_NUMBER: ${{ github.run_number }}
   # Appended to <Version> by port_version: automatic builds are <Version>.<n>, a version tag's build is
   # exactly <Version>.
@@ -170,7 +170,7 @@ jobs:
           set -euo pipefail
           source distribution/app_info.sh
           dotnet build Bejeweled2.Android -c Release \
-            -p:Version="$VERSION" -p:ApplicationVersion=$BUILD_NUMBER -p:ApplicationDisplayVersion="$VERSION" \
+            -p:Version="$VERSION" -p:ApplicationVersion=$BUILD_NUMBER -p:ApplicationDisplayVersion="$(VERSION_SUFFIX= port_version)" \
             -p:AndroidSdkDirectory="$ANDROID_SDK_ROOT" -p:JavaSdkDirectory="$JAVA_HOME" \
             ${{ steps.key.outputs.args }}
 

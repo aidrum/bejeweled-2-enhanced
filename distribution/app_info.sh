@@ -2,8 +2,9 @@
 #
 #   port_version   prints the port's version: Directory.Build.props <Version>, plus VERSION_SUFFIX when
 #                  set. CI sets it to ".<run number>" for automatic builds, so each one has a new version
-#                  (0.1.0.17 for build 17), which AltStore / SideStore need to see an update; a version tag
-#                  build leaves it empty, so its version is exactly <Version>.
+#                  (0.1.0.17 for build 17) for iOS clients; a version tag build leaves it empty.
+#                  Android's displayed version uses `VERSION_SUFFIX= port_version` to keep <Version>
+#                  unchanged, while its separate versionCode increments with each build.
 #
 # Also sets APP_NAME (display name), EXE (executable / file name prefix), APP_ID (bundle / application
 # id) and VERSION (port_version). Bejeweled2 is one universal app: there are no editions.
