@@ -8,7 +8,7 @@ By aidrum
 
 Bejeweled 2 Enhanced is a Bejeweled 2 iOS decompilation ported to MonoGame, available for Android and iOS. It features all the game modes, including Puzzle, the secret modes, Original mode and Blitz!
 
-This project is intended for both PC and mobile, although most UIs are made with phones in mind (except the landscape gameplay mode).
+This project is intended for mobile, since the UI is heavily optimized for it.
 
 ## How was this made?
 
