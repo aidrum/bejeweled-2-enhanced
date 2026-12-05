@@ -9,6 +9,9 @@ public sealed class OriginalBoardBackdrops(Bejeweled2App app,bool blitz=false) :
     public const int Count=29;
     public const int BlitzCount=8;
     public const int MobileCount=12,MobileBlitzCount=6;
+    // Fixed planet/background correspondence supplied by the user. Later
+    // Puzzle/Cognito scenery has no mobile counterpart and stays PC artwork.
+    private static ReadOnlySpan<int> PuzzleMobileOrder=>[4,12,11,9,8,7,6,5,3,2,1];
     public int SelectedCount=>app.Preferences.PcBackgrounds?(blitz?BlitzCount:Count):(blitz?MobileBlitzCount:MobileCount);
     public MobileGameMode Mode {get;set;}
     private OriginalBackdropLease? pendingPortrait,pendingLandscape;
@@ -29,7 +32,13 @@ public sealed class OriginalBoardBackdrops(Bejeweled2App app,bool blitz=false) :
         {string file=blitz?"images/pc-backdrops/blitz/blitz_"+(entry+1):PcPath(index);return(file,file);}
         // Native app0x382e0 names landscape1..18. Blitz uses entries13..18;
         // only the first12 have Android replacements, in authored h/v crops.
-        int number=blitz?13+entry%MobileBlitzCount:1+entry%MobileCount;
+        int number;
+        if(!blitz&&Mode is MobileGameMode.Puzzle or MobileGameMode.Cognito)
+        {
+            if(entry>=PuzzleMobileOrder.Length){string file=PcPath(index);return(file,file);}
+            number=PuzzleMobileOrder[entry];
+        }
+        else number=blitz?13+entry%MobileBlitzCount:1+entry%MobileCount;
         string root=blitz||app.Preferences.IosGraphics?"images/backdrops/":"images/android/backdrops/";
         return(root+"landscape"+number+"h",root+"landscape"+number+"v");
     }

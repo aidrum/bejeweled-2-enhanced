@@ -50,7 +50,7 @@ public sealed class OriginalPuzzleBoardScreen:OriginalInterfaceWidget,ButtonList
         mMouseVisible=true;mClip=false;Progress=PcPuzzleProgress.Load(app.applicationStoragePath);
         // PC constructor0x5ad581 re-enters the first planet after El Sol.
         if(Progress.Planet==16){Progress.Planet=0;Progress.Moon=0;Progress.Board=null;Progress.BoardState=1;}
-        galaxy=JsonDocument.Parse(ContentFS.ReadAllBytes(Root+"galaxy.json"));backdrops=new(app);
+        galaxy=JsonDocument.Parse(ContentFS.ReadAllBytes(Root+"galaxy.json"));backdrops=new(app){Mode=MobileGameMode.Puzzle};
         game2=app.GetImage("images/Game2",true)??throw new IOException("Missing Game2 spritesheet.");
         bombFont=new(app,"fonts/pc/BombFont.dat");
         if(!bombFont.mFontData.mInitialized)throw new IOException("Missing original PC BombFont.");

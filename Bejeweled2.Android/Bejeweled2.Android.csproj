@@ -20,11 +20,6 @@
     <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
     <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == '' And Exists('C:\Program Files\Java\jdk-21')">C:\Program Files\Java\jdk-21</JavaSdkDirectory>
     <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == '' And Exists('$(LOCALAPPDATA)\Android\Sdk')">$(LOCALAPPDATA)\Android\Sdk</AndroidSdkDirectory>
-    <AndroidKeyStore Condition="Exists('../.re/android-debug.keystore')">true</AndroidKeyStore>
-    <AndroidSigningKeyStore Condition="'$(AndroidKeyStore)' == 'true'">$(MSBuildProjectDirectory)\..\.re\android-debug.keystore</AndroidSigningKeyStore>
-    <AndroidSigningKeyAlias Condition="'$(AndroidKeyStore)' == 'true'">androiddebugkey</AndroidSigningKeyAlias>
-    <AndroidSigningStorePass Condition="'$(AndroidKeyStore)' == 'true'">android</AndroidSigningStorePass>
-    <AndroidSigningKeyPass Condition="'$(AndroidKeyStore)' == 'true'">android</AndroidSigningKeyPass>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <RunAOTCompilation>true</RunAOTCompilation>
@@ -41,6 +36,7 @@
     <TrimmerRootAssembly Include="MonoGame.Framework" RootMode="All" />
     <TrimmerRootAssembly Include="NVorbis" RootMode="All" />
   </ItemGroup>
+  <Import Project="signing.local.props" Condition="Exists('signing.local.props')" />
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Android" Version="3.8.4.1" />
     <ProjectReference Include="../Bejeweled2/Bejeweled2.csproj" />
