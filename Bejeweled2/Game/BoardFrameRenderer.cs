@@ -50,20 +50,21 @@ public static class BoardFrameRenderer
     // horizontal/vertical paths are preserved; callers supply native fraction.
     public static void DrawProgress(Graphics g,TRect rect,float progress,bool warning)
     {
+        bool noFrame=GlobalStaticVars.gSexyAppBase is Bejeweled2App app&&app.SecretCodes.State.NoFrame;
         g.mFastStretch=true;
         if(warning){g.SetColorizeImages(true);g.SetColor(new Color(255,128,128));g.SetDrawMode(1);}
         if(rect.mHeight<rect.mWidth)
         {
             Image fill=Res.IMAGE_BAR_HORZ,top=Res.IMAGE_BAR_HORZ_TOP,shadow=Res.IMAGE_BAR_HORZ_SHADOW;
             int pixels=(int)((rect.mWidth-top.mWidth)*progress);
-            g.DrawImage(shadow,rect.mX+pixels,rect.mY,rect.mWidth-pixels,shadow.mHeight);
+            if(!noFrame)g.DrawImage(shadow,rect.mX+pixels,rect.mY,rect.mWidth-pixels,shadow.mHeight);
             g.DrawImage(fill,rect.mX,rect.mY,pixels,fill.mHeight);g.DrawImage(top,rect.mX+pixels,rect.mY);
         }
         else
         {
             Image fill=Res.IMAGE_BAR_VERT,top=Res.IMAGE_BAR_VERT_TOP;
             int pixels=(int)((rect.mHeight-top.mHeight)*progress),y=rect.mY+rect.mHeight-pixels;
-            g.SetColor(new Color(0,0,0,127));g.FillRect(rect.mX,rect.mY,fill.mWidth,rect.mHeight-pixels);
+            if(!noFrame){g.SetColor(new Color(0,0,0,127));g.FillRect(rect.mX,rect.mY,fill.mWidth,rect.mHeight-pixels);}
             g.SetColor(Color.White); // Native Color::White global 0x002f643c.
             g.DrawImage(fill,rect.mX,y,fill.mWidth,pixels);g.DrawImage(top,rect.mX,y-top.mHeight);
         }

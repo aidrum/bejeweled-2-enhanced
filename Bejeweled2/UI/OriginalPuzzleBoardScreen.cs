@@ -62,9 +62,11 @@ public sealed class OriginalPuzzleBoardScreen:OriginalInterfaceWidget,ButtonList
         pods=Enumerable.Range(0,5).Select(i=>new PcPuzzleButton(i,this,sprites)).ToArray();
         foreach(var p in pods)AddWidget(p);
         warp=new(5,this,sprites);map=new(6,this);
+        map.HideArtworkForNoFrame=true;
         menu=new(7,this,Res.IMAGE_SMALL_BUTTONS,new(105,0,105,52),Res.IMAGE_SMALL_BUTTON_RING,"MENU",Res.FONT_BUTTON);
         hint=new(9,this,Res.IMAGE_SMALL_BUTTONS,new(0,52,105,52),Res.IMAGE_SMALL_BUTTON_RING,"HINT",Res.FONT_BUTTON);
         undo=new(8,this,Res.IMAGE_SMALL_BUTTONS,new(105,52,105,52),Res.IMAGE_SMALL_BUTTON_RING,"UNDO",Res.FONT_BUTTON);
+        menu.HideArtworkForNoFrame=undo.HideArtworkForNoFrame=hint.HideArtworkForNoFrame=true;
         showAgain=new(400,this,Res.IMAGE_SMALL_BUTTONS,new(0,52,105,52),Res.IMAGE_SMALL_BUTTON_RING,"SHOW AGAIN",Res.FONT_BUTTON);
         continueTutorial=new(401,this,Res.IMAGE_SMALL_BUTTONS,new(0,52,105,52),Res.IMAGE_SMALL_BUTTON_RING,"CONTINUE",Res.FONT_BUTTON);
         foreach(Widget b in new Widget[]{warp,map,menu,undo,hint,showAgain,continueTutorial})AddWidget(b);
@@ -460,7 +462,7 @@ public sealed class OriginalPuzzleBoardScreen:OriginalInterfaceWidget,ButtonList
     private void RemoveTunnel(){if(tunnel is null)return;app.mWidgetManager.RemoveWidget(tunnel);tunnel.Dispose();tunnel=null;}
     private void DrawWarp(Graphics g,Image backdrop)
     {
-        renderer.DrawWhirlpool(g,Board,default,backdrop,_=>{});renderer.DrawEffects(g,Board);
+        renderer.DrawWhirlpool(g,Board,default,backdrop,_=>{},backgroundDrawn:true);renderer.DrawEffects(g,Board);
         BoardRenderer.FinishDraw(Board,()=>app.PlaySample(Res.SOUND_WHIRLPOOL_START));
     }
     public void LeaveEnding(){finaleDelay=-1;Save();app.ReturnToMainMenu();}

@@ -83,6 +83,8 @@ public sealed partial class Bejeweled2App : SexyAppBase
     public OriginalBackdropLease? RetainDisplayedMenuBackdrop()
         =>(screens[2] as OriginalMenuBackgroundWidget)?.RetainDisplayedBackdrop();
     public OriginalViewport Viewport {get;}=new();
+    private PcSecretPresentation? secretCodes;
+    public PcSecretPresentation SecretCodes=>secretCodes??=new(this);
     public override TRect DisplayRect=>Viewport.ClipBounds;
     private bool viewportLayoutPending;
     private OriginalLoadingScreen? loadingScreen;
@@ -125,7 +127,9 @@ public sealed partial class Bejeweled2App : SexyAppBase
             foreach(var screen in screens)screen?.RefreshViewportLayout();
             viewportLayoutPending=false;
         }
-        if(screens[2]?.mVisible==true)MenuBackdrop?.Update();
+        if(screens[2]?.mVisible==true)MenuBackdrop?.Update(Preferences.PcBackgrounds&&!keepGameMenuBackdrop&&
+            secretCodes?.State is {Nausea:true,Backdrop:PcSecretBackdrop.Normal});
+        secretCodes?.Update(screens[2]?.mVisible==true&&!IsBlitzArtwork);
         base.UpdateFrames();
         CheckUpdatePrompt();
     }
@@ -139,7 +143,10 @@ public sealed partial class Bejeweled2App : SexyAppBase
         string name=Path.GetFileNameWithoutExtension(path.Replace('\\','/'));
         uint key=name switch{"ContinuumBold_TimerGlow_layer0"=>0x2f61b4u,"ContinuumBold_TimerGlow_layer1"=>0x2f61f4u,_=>0};
         if(key!=0&&Res.NativeImages.TryGetValue(key,out var image))return image;
-        return base.GetImage(path,commitBits);
+        var loaded=base.GetImage(path,commitBits);
+        string normalized=path.Replace('\\','/');
+        if(loaded is not null&&(normalized.Contains("/backdrops/",StringComparison.OrdinalIgnoreCase)||normalized.Contains("/pc-backdrops/",StringComparison.OrdinalIgnoreCase)||normalized is "images/PcMenu" or "images/Starfield"))SecretCodes.RegisterBackdrop(loaded);
+        return loaded!;
     }
 
     public Bejeweled2App(Main host, bool inspectResources = false) : base(host)
@@ -179,7 +186,12 @@ public sealed partial class Bejeweled2App : SexyAppBase
     }
     public override void DrawGame(Microsoft.Xna.Framework.GameTime gameTime)
     {
-        if(loadingScreen is null){base.DrawGame(gameTime);return;}
+        if(loadingScreen is null)
+        {
+            secretCodes?.BeginFrame();
+            try{base.DrawGame(gameTime);}finally{secretCodes?.EndFrame();}
+            return;
+        }
         var g=GlobalStaticVars.g;g.Reset();g.mClipRect=DisplayRect;g.BeginFrame();g.SetColorizeImages(false);
         loadingScreen.Draw(g,Viewport.Bounds,Viewport.SafeBounds);
         g.EndFrame();loadingFrameShown=true;
@@ -263,6 +275,7 @@ public sealed partial class Bejeweled2App : SexyAppBase
     // Original first-run Help and offline dialog precede the leaderboard.
     public void OpenBlitz()
     {
+        secretCodes?.Reset();
         if(interfaceHost is null)return;
         keepGameMenuBackdrop=false;keepFinaleMenuMusic=false;
         PlayBlitzLobbyMusic();
@@ -580,6 +593,6 @@ public sealed partial class Bejeweled2App : SexyAppBase
         // Decoded leaderboard images are account-owned, independently of the
         // row widgets that borrow them. Rebuild0xc2f78 also releases old images.
         foreach(var entry in BlitzAccount.Leaderboard){if(entry.Avatar is Image image)image.Dispose();entry.Avatar=null;}
-        BackdropImages.Dispose();MenuBackdrop?.Dispose();MenuBackdrop=null;DisposeMobileMenuBackdrops();SaveProfile();mMusicInterface.Dispose();GemRenderer.Dispose();PcPresentationResources.Dispose();BlitzRareResources.Dispose();AndroidArtwork.Dispose();base.Dispose();
+        secretCodes?.Dispose();BackdropImages.Dispose();MenuBackdrop?.Dispose();MenuBackdrop=null;DisposeMobileMenuBackdrops();SaveProfile();mMusicInterface.Dispose();GemRenderer.Dispose();PcPresentationResources.Dispose();BlitzRareResources.Dispose();AndroidArtwork.Dispose();base.Dispose();
     }
 }

@@ -8,6 +8,7 @@ public class OriginalPodButton : OriginalInterfaceButton
 {
     protected readonly NativePodButton geometry=new();
     protected Image ring;
+    public bool HideArtworkForNoFrame;
     public OriginalPodButton(int id,ButtonListener listener,Image image,TRect source,Image ring,string label,Font? font=null)
         :base(id,listener)
     {
@@ -41,6 +42,8 @@ public class OriginalPodButton : OriginalInterfaceButton
         g.SetColorizeImages(true);
         foreach(NativePodDraw pass in NativePodButton.BuildDraws(Motion.Opacity,IsButtonDown(),!string.IsNullOrEmpty(mLabel),mFont is not null))
         {
+            if(HideArtworkForNoFrame&&!string.IsNullOrEmpty(mLabel)&&pass.Pass!=NativePodPass.Label&&
+                GlobalStaticVars.gSexyAppBase is Bejeweled2App app&&app.SecretCodes.State.NoFrame)continue;
             if(pass.Pass==NativePodPass.Label)
             {
                 Color label=GetColor(0);g.SetColor(new Color(label.R,label.G,label.B,pass.Alpha));DrawLabel(g);

@@ -63,13 +63,7 @@ public sealed partial class CBoardBej2State
                         new(255,255,255,(int)alpha));
                 }
             }
-            if(piece.Bombified)
-            {
-                float brightness=Field3494*alpha;
-                double pulse=Math.Abs((PowerGemPhase+PowerGemPhase)-1.0);
-                result.Add(new(0x2f62d4,unchecked(x-9),unchecked(y-9),default,new(255,255,255,(int)((double)brightness*pulse)),true,true,PowerGemRotation));
-                result.Add(new(0x2f62d4,unchecked(x-9),unchecked(y-9),default,new(255,255,255,(int)((double)brightness*(1.0-pulse))),true,true,PowerGemOffset));
-            }
+            result.AddRange(BuildPowerGemEffectDraws(piece));
         }
         else if(piece.Color==10)
         {
@@ -80,6 +74,18 @@ public sealed partial class CBoardBej2State
         }
         return result;
         void Sprite(uint image,NativeSourceRect source,NativeColor color,bool additive=false)=>result.Add(new(image,x,y,source,color,additive));
+    }
+    // Shared by normal gems and the PC OLDSKOOL base sprite. Keep the
+    // mobile rotating power effect independent of the base/shrink artwork.
+    public IReadOnlyList<NativeGemDraw> BuildPowerGemEffectDraws(CPieceBej2 piece)
+    {
+        if(!piece.Bombified||piece.Color>=7)return Array.Empty<NativeGemDraw>();
+        float alpha=GemShowPercent*PauseFade*255f,brightness=Field3494*alpha;
+        double pulse=Math.Abs((PowerGemPhase+PowerGemPhase)-1.0);
+        int x=(int)piece.X,y=(int)piece.Y;
+        return new NativeGemDraw[]{
+            new(0x2f62d4,unchecked(x-9),unchecked(y-9),default,new(255,255,255,(int)((double)brightness*pulse)),true,true,PowerGemRotation),
+            new(0x2f62d4,unchecked(x-9),unchecked(y-9),default,new(255,255,255,(int)((double)brightness*(1.0-pulse))),true,true,PowerGemOffset)};
     }
 
     // 0x00075a74..0x00075c18. Highlights are drawn on the secondary additive

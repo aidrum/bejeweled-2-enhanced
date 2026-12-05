@@ -102,6 +102,13 @@ public sealed class OriginalBoardBackdrops(Bejeweled2App app,bool blitz=false) :
         else if(currentFile is {} file){LoadFile(file);Exchange();}
         if(queued){if(next is {} item)Load(item);else if(nextFile is {} path)LoadFile(path);}
     }
+    public void UseChristmasBackdrop()
+    {
+        using var image=LoadImage("images/pc-backdrops/backdrop02");
+        app.BackdropImages.Assign(image,image);
+    }
+    public void RestoreSecretBackdrop()
+    {RefreshCurrent();}
     public void Dispose()
     {
         pendingPortrait?.Dispose();pendingLandscape?.Dispose();pendingPortrait=pendingLandscape=null;

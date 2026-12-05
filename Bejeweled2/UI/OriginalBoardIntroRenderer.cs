@@ -11,9 +11,10 @@ public static class OriginalBoardIntroRenderer
         g.PushState();g.SetColorizeImages(false);g.SetDrawMode(0);g.SetColor(Color.White);
         try
         {
+            bool animated=app.SecretCodes.ReplacesTransitionBackdrop;
             intro.Draw(tick,app.mWidth,app.mHeight,
-                ()=>{if(previous is null)app.DrawDefaultMenuBackdrop(g);else app.Viewport.DrawBackground(g,previous);},
-                ()=>new(app.mWidth,app.mHeight),(d,s)=>app.Viewport.DrawBackdropRegion(g,image,Rect(d),Rect(s)),
+                ()=>{if(animated)app.Viewport.DrawBackground(g,image);else if(previous is null)app.DrawDefaultMenuBackdrop(g);else app.Viewport.DrawBackground(g,previous);},
+                ()=>new(app.mWidth,app.mHeight),(d,s)=>{if(!animated)app.Viewport.DrawBackdropRegion(g,image,Rect(d),Rect(s));},
                 (d,s)=>app.Viewport.DrawSceneImage(g,Res.IMAGE_FIRE_RING,Rect(d),Rect(s)),g.SetDrawMode,b=>g.mFastStretch=b);
         }
         finally{g.PopState();}

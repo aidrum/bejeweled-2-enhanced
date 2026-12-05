@@ -60,6 +60,10 @@ public sealed class BoardGemRenderer : IDisposable
 
     public void DrawBaseGem(Graphics g,CBoardBej2State board,CPieceBej2 piece)
     {
+        var codes=((Bejeweled2App)GlobalStaticVars.gSexyAppBase).SecretCodes;
+        if(codes.DrawOldGem(g,board,piece))
+        {DrawRequests(g,board.BuildPowerGemEffectDraws(piece));return;}
+        using var gemScope=piece.Color is >=0 and <7?codes.GemScope():default(PcSecretPresentation.Scope?);
         if(piece.Color==10&&((Bejeweled2App)GlobalStaticVars.gSexyAppBase).Preferences.PcHypercube)
         {
             float fade=piece.EffectNum==1?1f-piece.EffectPercent:1f;

@@ -44,6 +44,7 @@ public sealed class OriginalBoardView : Widget,ButtonListener
         foreach(var extra in new[]{undo,reset,again,finish})extra.SetVisible(false);
         foreach(var button in Controls)
         {
+            if(button is OriginalPodButton pod)pod.HideArtworkForNoFrame=true;
             AddWidget(button);
             // Native root 0x73348 disables framework child drawing; transition
             // passes explicitly draw these same child widgets via 0x61360.
@@ -281,7 +282,7 @@ public sealed class OriginalBoardView : Widget,ButtonListener
         var p=board.ProgressRect;var progress=new TRect(p.X,p.Y,p.Width,p.Height);
         Image backdrop=backdrops.Current(board.NativeAppWidth>board.NativeAppHeight);
         g.PushState();
-        if(app.Viewport.Expanded&&board.GameState is 9 or 12)app.Viewport.DrawBackground(g,backdrop);
+        if(app.Viewport.Expanded&&board.GameState is 9 or 12&&!app.SecretCodes.ReplacesTransitionBackdrop)app.Viewport.DrawBackground(g,backdrop);
         if(board.GameState==9)renderer.DrawWhirlpool(g,board,progress,backdrop,DrawControls);
         else if(board.GameState==12)renderer.DrawDropping(g,board,progress,context=>app.Viewport.DrawBackground(context,backdrop),DrawControls);
         else renderer.DrawNormal(g,board,progress,context=>{context.SetColorizeImages(false);app.Viewport.DrawBackground(context,backdrop);});

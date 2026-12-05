@@ -4,7 +4,7 @@ namespace Sexy;
 
 // Original OptionsDialog 0x000174e0; screen layout/transitions are translated
 // in Core. Port settings use an internal page without changing native roles.
-public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListener
+public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListener,EditListener
 {
     private readonly NativeOptionsScreen model=new();
     private readonly Dictionary<NativeOptionsPart,Widget> parts=[];
@@ -32,11 +32,13 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
     public bool MoreOptionsOpen {get;private set;}
     private bool? pendingPage;
     private int pageChangeTick;
+    private readonly OriginalLabelWidget? secretLabel;
+    private readonly SecretCodeEdit? secretEdit;
     // flag1 in base constructor0x174e0 leaves controls to subclass0x100d48.
     public OriginalOptionsWidget(OriginalInterfaceHost host,bool blitzStyle=false):base(host)
     {
         this.blitzStyle=blitzStyle;
-        version=new("1.5.2(126)",Res.FONT_TINY_TEXT){Justification=1};version.SizeToFit();Add(NativeOptionsPart.Version,version);
+        version=new("Bejeweled 2 Enhanced v"+GithubUpdateChecker.VersionText,Res.FONT_TINY_TEXT){Justification=1};version.SizeToFit();Add(NativeOptionsPart.Version,version);
         AddButton(NativeOptionsPart.Back,0,1,"BACK");AddButton(NativeOptionsPart.Quit,1,4,"QUIT");
         AddButton(NativeOptionsPart.Help,2,3,"HELP");if(!blitzStyle)AddButton(NativeOptionsPart.Scores,4,2,"SCORES");
         AddButton(NativeOptionsPart.Restart,5,0,"RESTART");AddButton(NativeOptionsPart.Legal,3,blitzStyle?2:0,"MORE OPTIONS");
@@ -62,6 +64,14 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
         checkForUpdates=new(13,CheckboxChanged,blitzStyle);AddWidget(checkForUpdates);
         inGameMusicLabel=Label("Blitz Music");AddWidget(inGameMusicLabel);
         inGameMusic=new(12,CheckboxChanged,blitzStyle);AddWidget(inGameMusic);
+        if(!blitzStyle)
+        {
+            secretLabel=Label("Secret Codes");AddWidget(secretLabel);secretLabel.SetVisible(false);
+            secretEdit=new(17,this,()=>secretLabel.Motion.Opacity){mMaxChars=32,mKeyboardType=6,mAutoCapitalization=0,mBorderStyle=0};
+            secretEdit.SetFont(Res.FONT_TEXT);
+            if(secretEdit.mFont is ImageFont font)foreach(var layer in font.mActiveLayerList)layer.mSolidColor=Color.Black;
+            secretEdit.SetVisible(false);AddWidget(secretEdit);
+        }
         transitions=new(p=>parts[p].mVisible,
             (p,d,s,e)=>TransitionButton(p).SlideIn(d,s,e),(p,d,s,e)=>((OriginalInterfaceControl)parts[p]).SlideIn(d,s,e),
             (p,s,e)=>TransitionButton(p).FadeOut(s,e),(p,s,e)=>((OriginalInterfaceControl)parts[p]).FadeOut(s,e),version.FadeIn,SetTransitionDuration,parts.ContainsKey);
@@ -128,6 +138,7 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
             (pcBackgroundsLabel,pcBackgrounds),(iosGraphicsLabel,iosGraphics),(checkForUpdatesLabel,checkForUpdates)];
     protected override void SetupLayout(int state,uint role,int direction)
     {
+        CloseCodeInput();secretEdit?.SetVisible(false);secretLabel?.SetVisible(false);
         // Layout is rebuilt from native frames on every page/orientation change.
         foreach(var widget in parts.Values)widget.SetVisible(true);
         smartSelection.SetVisible(blitzStyle?MoreOptionsOpen:!MoreOptionsOpen);smartSelectionLabel.SetVisible(blitzStyle?MoreOptionsOpen:!MoreOptionsOpen);
@@ -225,17 +236,29 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
         var options=AddedOptions();int labelWidth=options.Max(option=>Res.FONT_TEXT.StringWidth(option.Label.Text))+10;
         int rowHeight=blitzStyle?Math.Max(40,image.mHeight):image.mHeight;
         int columns=direction==1?2:1,columnWidth=(app.mWidth-20)/columns;
+        int optionsTop=60+app.Viewport.TopOffset;
+        bool codes=!blitzStyle;
+        if(codes)
+        {
+            int fieldHeight=28,labelHeight=secretLabel!.mHeight;
+            secretLabel.Resize(20,optionsTop,app.mWidth-40,labelHeight);secretLabel.Justification=0;secretLabel.SetVisible(true);
+            secretEdit!.Resize(20,secretLabel.mY+labelHeight+2,app.mWidth-40,fieldHeight);secretEdit.SetVisible(true);
+            optionsTop=secretEdit.mY+fieldHeight+10;
+            int available=back.mY-5-optionsTop,rows=(options.Length+columns-1)/columns;
+            rowHeight=Math.Min(rowHeight,Math.Max(24,available/rows));
+        }
         for(int i=0;i<options.Length;i++)
         {
             var (label,checkbox)=options[i];
-            checkbox.ImageScale=1;checkbox.Resize(0,0,image.mWidth,image.mHeight);
-            var row=new NativeSourceRect(10+i%columns*columnWidth,60+app.Viewport.TopOffset+i/columns*rowHeight,columnWidth,0);
+            checkbox.ImageScale=Math.Min(1,rowHeight/(float)image.mHeight);checkbox.Resize(0,0,(int)(image.mWidth*checkbox.ImageScale),(int)(image.mHeight*checkbox.ImageScale));
+            var row=new NativeSourceRect(10+i%columns*columnWidth,optionsTop+i/columns*rowHeight,columnWidth,0);
             NativeUiLayout.Row(Geometry(label),labelWidth,Geometry(checkbox),ref row);
         }
     }
     private void ChangePage(bool more)
     {
         if(mDisabled||MoreOptionsOpen==more)return;
+        CloseCodeInput();
         pendingPage=more;pageChangeTick=Screen.Tick+25;
         SetDisabled(true);Screen.TransitionActive=true;
         FadePage(false);
@@ -279,6 +302,7 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
     }
     protected override void BeginExit(int state,uint role,int direction)
     {
+        CloseCodeInput();secretLabel?.FadeOut(0,.25f);
         if(MoreOptionsOpen)
         {
             ((OriginalInterfaceButton)parts[NativeOptionsPart.Back]).FadeOut(0,.25f);version.FadeOut(0,.25f);
@@ -296,6 +320,7 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
     public override void Update()
     {
         base.Update();
+        if(secretEdit is not null)secretEdit.mMoving=mDisabled||Screen.TransitionActive;
         if(pendingPage is {} more&&Screen.Tick>=pageChangeTick)
         {
             pendingPage=null;MoreOptionsOpen=more;
@@ -332,4 +357,25 @@ public sealed class OriginalOptionsWidget : OriginalInterfaceWidget,ButtonListen
     public void ButtonMouseEnter(int id){}
     public void ButtonMouseLeave(int id){}
     public void ButtonMouseMove(int id,int x,int y){}
+    private void CloseCodeInput()
+    {if(secretEdit?.mHasFocus==true)app.mWidgetManager.SetFocus(null);}
+    public void EditWidgetText(int id,string text)
+    {
+        secretEdit!.SetText("");CloseCodeInput();
+        if(string.IsNullOrWhiteSpace(text))return;
+        if(!app.ApplySecretCode(text))app.ShowBoardAlert(new(27,"That secret code is not recognized.",1002,"OK","Invalid Code"));
+    }
+    public bool AllowChar(int id,char value)=>!char.IsControl(value);
+    public bool AllowText(int id,string text)=>true;
+    public bool AllowClear(int id)=>true;
+    private sealed class SecretCodeEdit(int id,EditListener listener,Func<float> opacity):EditWidget(id,listener)
+    {
+        public override void Draw(Graphics g)
+        {
+            int a=(int)(Math.Clamp(opacity(),0,1)*255);
+            SetColor(0,new Color(255,255,255,a));SetColor(1,new Color(160,160,160,a));
+            SetColor(2,new Color(0,0,0,a));SetColor(3,new Color(0,0,0,a));
+            if(a>0)base.Draw(g);
+        }
+    }
 }

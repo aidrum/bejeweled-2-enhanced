@@ -12,6 +12,8 @@ public sealed partial class Bejeweled2App
     }
     public void DrawDefaultMenuBackdrop(Graphics g)
     {
+        using var background=SecretCodes.BackgroundScope();
+        if(SecretCodes.DrawBackdrop(g,BackdropImages.Current(IsLandscape()),DisplayRect))return;
         if(Preferences.PcBackgrounds){MenuBackdrop!.Draw(g);return;}
         bool landscape=IsLandscape();
         Image image=Preferences.IosGraphics?Res.Image(landscape?"IMAGE_MAINMENU_BKG_LANDSCAPE":"IMAGE_MAINMENU_BKG_PORTRAIT"):

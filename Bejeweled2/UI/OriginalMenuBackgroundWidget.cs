@@ -42,7 +42,7 @@ public sealed class OriginalMenuBackgroundWidget(OriginalInterfaceHost host,
             int alpha=(int)((fraction<.5f?fraction*2f:(1f-fraction)*2f)*255f);
             g.SetDrawMode(0);g.SetColor(new Color(0,0,0,Math.Clamp(alpha,0,255)));g.FillRect(app.DisplayRect);
         }
-        finally{g.PopState();}
+        finally{g.PopState();app.SecretCodes.DrawMenuSnow(g);}
         void DrawTarget(){if(image is null)app.DrawDefaultMenuBackdrop(g);else{g.SetColorizeImages(false);app.Viewport.DrawBackground(g,image);}}
     }
     public override void Dispose(){ReleasePrevious();current?.Dispose();current=null;base.Dispose();}

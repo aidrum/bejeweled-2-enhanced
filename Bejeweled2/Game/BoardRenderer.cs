@@ -39,7 +39,7 @@ public sealed class BoardRenderer(BoardGemRenderer gems)
         var grid=new TRect(board.SpawnOffset100,board.SpawnOffset104,board.BoardInputWidth,board.BoardInputHeight);
         g.mFastStretch=true;
         if((!board.PuzzleMode||board.CognitoMode)&&board.PauseCount==0 && !noFront)BoardFrameRenderer.DrawProgress(g,progress,board.ProgressPercent,board.TimerWarning);
-        if(!noBack && !SuppressFrame)BoardFrameRenderer.DrawFrame(g,board.InputLayoutDirection,grid);
+        if(!noBack && !SuppressFrame&&!((Bejeweled2App)GlobalStaticVars.gSexyAppBase).SecretCodes.State.NoFrame)BoardFrameRenderer.DrawFrame(g,board.InputLayoutDirection,grid);
         if(board.TimerWarning && !noFront)BoardFrameRenderer.DrawTimerWarning(g,board.InputLayoutDirection,grid);
         g.mFastStretch=false;
         if(noFront)return;
@@ -51,7 +51,9 @@ public sealed class BoardRenderer(BoardGemRenderer gems)
             foreach(CPieceBej2 piece in ordered)
             {
                 if(!SpawningGemVisibility.Visible(board,piece))continue;
-                gems.DrawBaseGem(g,board,piece);if(piece.Color<7)gems.DrawRequests(g,board.BuildPieceLightingDraws(piece));
+                gems.DrawBaseGem(g,board,piece);
+                if(piece.Color<7&&!((Bejeweled2App)GlobalStaticVars.gSexyAppBase).SecretCodes.State.Oldskool)
+                {using var scope=((Bejeweled2App)GlobalStaticVars.gSexyAppBase).SecretCodes.GemScope();gems.DrawRequests(g,board.BuildPieceLightingDraws(piece));}
             }
             foreach(CPieceBej2? piece in board.Grid)
                 if(piece is not null&&SpawningGemVisibility.Visible(board,piece))gems.DrawRequests(g,board.BuildSparkleDraws(piece));
@@ -79,6 +81,7 @@ public sealed class BoardRenderer(BoardGemRenderer gems)
     public void DrawEffects(Graphics g,CBoardBej2State board)
     {
         if(board.PauseCount==board.VisiblePauseCount && board.PauseCount!=0)return;
+        ((Bejeweled2App)GlobalStaticVars.gSexyAppBase).SecretCodes.DrawSnow(g,board);
         gems.DrawRequests(g,board.BuildParticleDraws());
         g.PushState();g.Translate(board.SpawnOffset100,board.SpawnOffset104);
         foreach(NativeScoreText text in board.ScoreTexts)
@@ -108,17 +111,24 @@ public sealed class BoardRenderer(BoardGemRenderer gems)
 
     // Native 0x000725a4. A loading Hyperspace widget covers the backdrop; the
     // foreground/black-hole passes still execute in their original order.
-    public void DrawWhirlpool(Graphics g,CBoardBej2State board,TRect progress,Image backdrop,Action<Graphics> drawControls)
+    public void DrawWhirlpool(Graphics g,CBoardBej2State board,TRect progress,Image backdrop,Action<Graphics> drawControls,bool backgroundDrawn=false)
     {
-        var viewport=((Bejeweled2App)GlobalStaticVars.gSexyAppBase).Viewport;
+        var app=(Bejeweled2App)GlobalStaticVars.gSexyAppBase;var viewport=app.Viewport;
+        // The native mesh samples the ordinary still image. Keep animated
+        // cheat backdrops underneath the portal instead of exposing that image.
+        bool animated=app.SecretCodes.ReplacesTransitionBackdrop;
+        if(animated&&!backgroundDrawn)viewport.DrawBackground(g,backdrop);
         bool pushed=viewport.PushSceneTransform();
         var mapping=viewport.BackdropSceneMapping(backdrop,board.NativeAppWidth,board.NativeAppHeight);
         try
         {
-        if(board.LevelCompleteWidget?.Loading!=true)
+        if(!animated&&board.LevelCompleteWidget?.Loading!=true)
             foreach(NativeTextureTriangle triangle in board.BuildWhirlpoolBackdropDraws())
                 g.DrawTriangleTex(Vertex(triangle.A),Vertex(triangle.B),Vertex(triangle.C),Color.White,Graphics.DrawMode.DRAWMODE_NORMAL,backdrop);
-        gems.DrawRequests(g,board.BuildBlackHoleDraws());
+        // Loading marks the tunnel interior after its full-screen entrance.
+        // Normally the emerging still image covers the entrance portal. The
+        // replacement backdrops omit that image, so retire the portal here.
+        if(!animated||board.LevelCompleteWidget?.Loading!=true)gems.DrawRequests(g,board.BuildBlackHoleDraws());
         }
         finally{if(pushed)Graphics.PopTransform();}
         DrawPasses(g,board,progress,drawControls,board.BuildWhirlpoolForegroundDraws());

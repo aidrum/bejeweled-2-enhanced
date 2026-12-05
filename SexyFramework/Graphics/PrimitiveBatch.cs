@@ -384,6 +384,9 @@ namespace Sexy
             }
         }
 
+        // Optional host presentation filter. UVs remain those of the source;
+        // a replacement must retain the complete texture's physical size.
+        public static Func<Image, Image> TextureResolver;
         public Image Texture
         {
             get
@@ -392,6 +395,7 @@ namespace Sexy
             }
             set
             {
+                if(value != null && TextureResolver != null)value=TextureResolver(value);
                 if (texture == null && value == null)
                 {
                     return;

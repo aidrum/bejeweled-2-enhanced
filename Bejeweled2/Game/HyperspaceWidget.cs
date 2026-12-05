@@ -51,7 +51,9 @@ public sealed class HyperspaceWidget : Widget
             float centerX=(progress*referenceWidth)*.5f+(1f-progress)*F(0x1914);
             float centerY=(progress*referenceHeight)*.5f+(1f-progress)*F(0x1918);
             Image backdrop=nextBackdrop();
-            if(width>0 && height>0)
+            // Reveal the animated backdrop already painted by the board.
+            // The native exit layer contains the next level's static image.
+            if(width>0 && height>0&&!((Bejeweled2App)GlobalStaticVars.gSexyAppBase).SecretCodes.ReplacesTransitionBackdrop)
             {
                 int shade=Math.Clamp((int)(progress*300f),0,255);
                 g.SetColorizeImages(true);g.SetColor(new Color(shade,shade,shade));

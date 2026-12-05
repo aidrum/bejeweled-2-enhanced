@@ -41,12 +41,16 @@ public sealed class OriginalViewport
     }
     public void DrawBackground(Graphics g,Image image)
     {
+        var effects=(GlobalStaticVars.gSexyAppBase as Bejeweled2App)?.SecretCodes;
+        using var scope=effects?.BackgroundScope();
+        if(effects?.DrawBackdrop(g,image,ClipBounds)==true)return;
         // Backgrounds always fill the drawable window, including the spare
         // area around a narrower native UI canvas at intermediate aspects.
         // Use the same subpixel UV path as transition meshes. DrawImage's
         // CPU source-rectangle clipping rounds off a fractional source pixel
         // when a cover-scaled image extends beyond the window.
         DrawBackdropQuad(g,image,BackgroundFrame(image),0,0,1,1);
+        effects?.DrawNausea(g,image,BackgroundFrame(image));
     }
     private TRect BackgroundFrame(Image image)
     {

@@ -9,6 +9,7 @@ public sealed class PcMenuBackdrop:IDisposable
 {
     private readonly Bejeweled2App app;
     private readonly Image atlas;
+    private MemoryImage? nauseaBackdrop;
     private readonly Dictionary<string,TRect> regions=[];
     private readonly MTRand random=new(unchecked((uint)Environment.TickCount));
     public PcMenuBackdropState State {get;}=new();
@@ -18,10 +19,28 @@ public sealed class PcMenuBackdrop:IDisposable
         using var data=JsonDocument.Parse(ContentFS.ReadAllBytes("images/PcMenu.json"));
         foreach(var p in data.RootElement.EnumerateObject()){var a=p.Value;regions.Add(p.Name,new(a[0].GetInt32(),a[1].GetInt32(),a[2].GetInt32(),a[3].GetInt32()));}
     }
-    public void Update()=>State.Update(()=>unchecked((int)(random.Next()&0x7fffffff)));
+    public void Update(bool prepareNausea=false)
+    {
+        State.Update(()=>unchecked((int)(random.Next()&0x7fffffff)));
+        if(!prepareNausea)return;
+        // Compose the animated menu before applying the PC strip effect.
+        // Capture outside Draw, with the same right-aligned window framing.
+        var bounds=app.DisplayRect;float scale=Math.Min(1024f/bounds.mWidth,1024f/bounds.mHeight);
+        int width=Math.Max(1,(int)Math.Round(bounds.mWidth*scale)),height=Math.Max(1,(int)Math.Round(bounds.mHeight*scale));
+        if(nauseaBackdrop is null||nauseaBackdrop.mWidth!=width||nauseaBackdrop.mHeight!=height)
+        {nauseaBackdrop?.Dispose();nauseaBackdrop=new();nauseaBackdrop.Create(width,height);}
+        bool begun=Graphics.IsSpriteBatchBegun();var target=Graphics.GetNew(nauseaBackdrop);
+        try{target.Clear(Color.Transparent);DrawScene(target,new(0,0,width,height),1);}
+        finally{target.EndOffscreen(begun);}
+    }
     public void Draw(Graphics g,float opacity=1)
     {
-        var bounds=app.Viewport.ClipBounds;float scale=Math.Max(bounds.mWidth/1024f,bounds.mHeight/768f);
+        if(app.SecretCodes.State.Nausea&&nauseaBackdrop is not null){app.Viewport.DrawBackground(g,nauseaBackdrop);return;}
+        DrawScene(g,app.Viewport.ClipBounds,opacity);
+    }
+    private void DrawScene(Graphics g,TRect bounds,float opacity)
+    {
+        float scale=Math.Max(bounds.mWidth/1024f,bounds.mHeight/768f);
         float x=bounds.mX+bounds.mWidth-1024*scale,y=bounds.mY+(bounds.mHeight-768*scale)*.5f;
         var transform=new XnaTransform2D(Matrix.CreateScale(scale,scale,1)*Matrix.CreateTranslation(x,y,0));
         g.PushState();Graphics.PushTransform(ref transform,true);
@@ -46,5 +65,5 @@ public sealed class PcMenuBackdrop:IDisposable
             g.DrawImageMatrix(atlas,matrix,r,px+r.mWidth*.5f,py+r.mHeight*.5f);
         }
     }
-    public void Dispose()=>atlas.Dispose();
+    public void Dispose(){atlas.Dispose();nauseaBackdrop?.Dispose();}
 }

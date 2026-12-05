@@ -12,6 +12,7 @@ public sealed partial class CBoardBej2State
 {
     public bool SlowMotion; // +0x34e8
     public bool HalfRate;   // +0x3a5e
+    public bool PcSecretSlomo; // PC0x5ad294: halve the regular update count.
     public bool Autoplay;   // +0x3a69, native internal option, not a new mode.
     public int DisplayedScore; // +0x3370
     public int ProgressStart,ProgressTarget; // +0x3400,+0x3404
@@ -29,7 +30,7 @@ public sealed partial class CBoardBej2State
         }
         cadence.AlternateFrame^=1;
         int count=DoubleUpdateMode?2:1;
-        if(HalfRate)count=(count+cadence.AlternateFrame)>>1;
+        if(HalfRate||PcSecretSlomo)count=(count+cadence.AlternateFrame)>>1;
         if(EndlessMode && GameState==1 && unchecked(DisplayedScore-ProgressStart-(int)TimePenalty)<unchecked(ProgressTarget-ProgressStart) && Autoplay)
             UpdateAutoplay();
         for(int i=0;i<count;i++)doUpdate();
