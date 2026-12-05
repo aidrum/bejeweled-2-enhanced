@@ -82,7 +82,11 @@ public sealed class OpenMptModule : IDisposable
     }
     private static class Native
     {
+#if IOS
+        private const string Library="__Internal"; // Statically linked into the iOS executable.
+#else
         private const string Library="libopenmpt";
+#endif
         [DllImport(Library,CallingConvention=CallingConvention.Cdecl)]internal static extern IntPtr openmpt_module_create_from_memory2(byte[] data,nuint size,IntPtr log,IntPtr logUser,IntPtr err,IntPtr errUser,out int error,out IntPtr message,IntPtr ctls);
         [DllImport(Library,CallingConvention=CallingConvention.Cdecl)]internal static extern void openmpt_free_string(IntPtr value);
         [DllImport(Library,CallingConvention=CallingConvention.Cdecl)]internal static extern void openmpt_module_destroy(IntPtr value);

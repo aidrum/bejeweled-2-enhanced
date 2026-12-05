@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unsigned device IPA, re-signed by AltStore/SideStore on installation. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios26.0</TargetFramework>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Bejeweled2.iOS</RootNamespace>
+    <AssemblyName>Bejeweled2</AssemblyName>
+    <ApplicationId>com.aidrum.bejeweled2</ApplicationId>
+    <ApplicationTitle>Bejeweled 2</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">ios-arm64</RuntimeIdentifier>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <TrimMode>partial</TrimMode>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Bejeweled2" RootMode="All" />
+    <TrimmerRootAssembly Include="Bejeweled2Game" RootMode="All" />
+    <TrimmerRootAssembly Include="Bejeweled2.Core" RootMode="All" />
+    <TrimmerRootAssembly Include="SexyFramework" RootMode="All" />
+    <TrimmerRootAssembly Include="MonoGame.Framework" RootMode="All" />
+    <TrimmerRootAssembly Include="NVorbis" RootMode="All" />
+    <PackageReference Include="MonoGame.Framework.iOS" Version="3.8.4.1" />
+    <PackageReference Include="StbImageSharp" Version="2.30.15" />
+    <ProjectReference Include="../Bejeweled2/Bejeweled2.csproj" AdditionalProperties="BejeweledPlatform=iOS" />
+    <BundleResource Include="../Bejeweled2/Content/**/*" Link="Content/%(RecursiveDir)%(Filename)%(Extension)" />
+    <BundleResource Include="../licenses/**/*" Link="licenses/%(RecursiveDir)%(Filename)%(Extension)" />
+    <ImageAsset Remove="Icons/**" />
+    <ImageAsset Include="Icons/Assets.xcassets/**/*" Link="Assets.xcassets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Remove="Icons/**" />
+    <NativeReference Include="../.re/native-music/ios-arm64/libopenmpt.a">
+      <Kind>Static</Kind><ForceLoad>true</ForceLoad><SmartLink>false</SmartLink><IsCxx>true</IsCxx>
+      <Frameworks>AudioToolbox AVFoundation</Frameworks><LinkerFlags>-lc++</LinkerFlags>
+    </NativeReference>
+  </ItemGroup>
+  <Target Name="CheckTrackerRuntime" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('../.re/native-music/ios-arm64/libopenmpt.a')" Text="Prepare iOS tracker music on macOS: bash distribution/build-native-music.sh ios" />
+  </Target>
+</Project>

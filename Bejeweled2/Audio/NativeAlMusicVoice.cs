@@ -5,7 +5,7 @@ namespace Sexy;
 
 // Music owns a thread-local OpenAL context, independent of MonoGame's frame
 // pump and SFX master volume. NativeTrackerMusic still owns cues/envelopes.
-internal sealed class NativeAlMusicVoice : IDisposable
+internal sealed class NativeAlMusicVoice : ITrackerMusicVoice
 {
     private IntPtr device,context;
     private uint source;

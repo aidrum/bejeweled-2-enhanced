@@ -45,7 +45,8 @@ internal sealed class OpenMptAudioStream : IDisposable
     {
         try
         {
-            using var voice=new NativeAlMusicVoice();int activeGeneration=-1;long frames=0;
+            using ITrackerMusicVoice voice=OperatingSystem.IsIOS()?new IosAudioQueueVoice():new NativeAlMusicVoice();
+            int activeGeneration=-1;long frames=0;
             ready.SetResult();
             while(true)
             {

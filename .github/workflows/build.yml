@@ -1,0 +1,330 @@
+# Android and iOS only. Signing secret setup: distribution/README.md.
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['[0-9]*', 'v[0-9]*', '!*-prerelease*']
+    paths-ignore: ['**.md']
+  pull_request:
+    paths-ignore: ['**.md']
+
+concurrency:
+  # Every main build becomes a release, so those never cancel each other; elsewhere only the newest
+  # push matters.
+  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  # The build number: the Android versionCode and iOS CFBundleVersion, and the last part of the version
+  # (<Version>.<n>, distribution/app_info.sh), so every build installs as an update, including through
+  # AltStore / SideStore.
+  BUILD_NUMBER: ${{ github.run_number }}
+  # Appended to <Version> by port_version: automatic builds are <Version>.<n>, a version tag's build is
+  # exactly <Version>.
+  VERSION_SUFFIX: ${{ !startsWith(github.ref, 'refs/tags/') && format('.{0}', github.run_number) || '' }}
+
+jobs:
+  validate:
+    name: Validate distribution metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check iOS metadata and AltStore source
+        run: |
+          python3 distribution/check_distribution.py
+          bash -n distribution/build-native-music.sh
+          bash -n distribution/build_ios.sh
+          bash -n distribution/app_info.sh
+          bash -n distribution/release_upload.sh
+
+  prepare:
+    name: Plan the release
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      tag: ${{ steps.plan.outputs.tag }}
+      notes: ${{ steps.plan.outputs.notes }}
+      copy_from: ${{ steps.plan.outputs.copy_from }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Plan
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PUBLISH: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') }}
+        run: |
+          set -euo pipefail
+          source distribution/app_info.sh
+          if [ "$PUBLISH" != true ]; then echo "Nothing is published."; exit 0; fi
+          if [[ "$GITHUB_REF" == refs/tags/* ]] && [ "${GITHUB_REF_NAME#v}" != "$(VERSION_SUFFIX= port_version)" ]; then
+            echo 'The version tag must match Directory.Build.props.' >&2; exit 1
+          fi
+          # The IPA's CFBundleShortVersionString and CFBundleVersion, which AltStore / SideStore
+          # compare with the source's.
+          NOTES="<!-- bejeweled2-build version=$(port_version) build=$BUILD_NUMBER -->"
+          if [[ "$GITHUB_REF" != refs/tags/* ]]; then
+            { echo "release=prerelease"; echo "tag=$(VERSION_SUFFIX= port_version)-prerelease+$BUILD_NUMBER"; echo "notes=$NOTES"; } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          { echo "release=release"; echo "tag=$GITHUB_REF_NAME"; } >> "$GITHUB_OUTPUT"
+
+          # A main build of this commit that's still running will publish its pre-release: wait for it.
+          RUN="$(gh run list --workflow build.yml --branch main --commit "$GITHUB_SHA" --json databaseId,status \
+            --jq '[.[] | select(.status != "completed")][0].databaseId // empty')"
+          if [ -n "$RUN" ]; then
+            echo "Waiting for this commit's main build (run $RUN)..."
+            gh run watch "$RUN" --interval 30 > /dev/null || true
+          fi
+          # A pre-release only exists once every platform built, so it has all the files.
+          FROM="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[] | select(.prerelease and (.draft | not)
+            and .target_commitish == \"$GITHUB_SHA\" and (.tag_name | contains(\"-prerelease+\")))][0].tag_name // empty")"
+          if [ -n "$FROM" ]; then
+            echo "Reusing the files of $FROM, built from the same commit."
+            # Its files' versions, not this run's.
+            NOTES="$(gh release view "$FROM" --json body --jq .body | grep -o '<!-- bejeweled2-build [^>]*-->' || true)"
+            echo "copy_from=$FROM" >> "$GITHUB_OUTPUT"
+          fi
+          echo "notes=$NOTES" >> "$GITHUB_OUTPUT"
+
+  android:
+    name: Android
+    needs: prepare
+    if: needs.prepare.outputs.copy_from == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PACKAGE: com.aidrum.bejeweled2
+      APK: Bejeweled2-android.apk
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install the Android workload and SDK packages
+        run: |
+          # A private SDK folder (the runner's preinstalled one may not be writable or have API 36).
+          echo "ANDROID_SDK_ROOT=$RUNNER_TEMP/android-sdk" >> "$GITHUB_ENV"
+          export ANDROID_SDK_ROOT="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$ANDROID_SDK_ROOT"
+          dotnet workload install android
+          dotnet build Bejeweled2.Android -t:InstallAndroidDependencies -f net10.0-android \
+            -p:AndroidSdkDirectory="$ANDROID_SDK_ROOT" -p:JavaSdkDirectory="$JAVA_HOME" -p:AcceptAndroidSDKLicenses=True
+
+      - name: Build the Android tracker libraries
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "$ANDROID_SDK_ROOT" -type f -name sdkmanager -print -quit)"
+          "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" 'ndk;28.2.13676358'
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/28.2.13676358"
+          bash distribution/build-native-music.sh android
+
+      # Fork PRs may build with a debug key; published APKs must use our key.
+      - name: Set up the signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            : "${ANDROID_KEY_ALIAS:?Missing ANDROID_KEY_ALIAS}"
+            : "${ANDROID_KEYSTORE_PASSWORD:?Missing ANDROID_KEYSTORE_PASSWORD}"
+            : "${ANDROID_KEY_PASSWORD:?Missing ANDROID_KEY_PASSWORD}"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/bejeweled2.keystore"
+            echo "args=-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/bejeweled2.keystore -p:AndroidSigningStorePass=env:ANDROID_KEYSTORE_PASSWORD -p:AndroidSigningKeyAlias=$ANDROID_KEY_ALIAS -p:AndroidSigningKeyPass=env:ANDROID_KEY_PASSWORD" >> "$GITHUB_OUTPUT"
+            echo "Signing with the repository's keystore."
+            echo 'release_key=true' >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            echo '::error::Android release signing secrets are required. Run distribution/set-android-secrets.ps1.'; exit 1
+          else
+            echo '::warning::Pull request APK uses a temporary debug key and cannot update the released app.'
+          fi
+
+      - name: Build (Release)
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          source distribution/app_info.sh
+          dotnet build Bejeweled2.Android -c Release \
+            -p:Version="$VERSION" -p:ApplicationVersion=$BUILD_NUMBER -p:ApplicationDisplayVersion="$VERSION" \
+            -p:AndroidSdkDirectory="$ANDROID_SDK_ROOT" -p:JavaSdkDirectory="$JAVA_HOME" \
+            ${{ steps.key.outputs.args }}
+
+      # The build also leaves an unsigned <package>.apk, which Android refuses to install.
+      - name: Pick the signed APK and verify it
+        env:
+          RELEASE_KEY: ${{ steps.key.outputs.release_key }}
+        run: |
+          set -euo pipefail
+          SIGNED="$(find Bejeweled2.Android/bin -name "$PACKAGE-Signed.apk" | head -n1)"
+          if [ -z "$SIGNED" ]; then echo "No signed APK found" >&2; exit 1; fi
+          cp "$SIGNED" "$APK"
+          BT="$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -n1)"
+          "$BT/apksigner" verify --verbose --print-certs "$APK" | grep -E "Verifie|SHA-256 digest|certificate DN"
+          if [ "$RELEASE_KEY" = true ]; then
+            "$BT/apksigner" verify --print-certs "$APK" | grep -F 'd426e51befedbbbfd99425fbc349323f32258c7fce573ad5b0249bca3347e9d6'
+          fi
+          # Android 15+ devices with 16 KB pages need the uncompressed native libraries 16 KB aligned.
+          "$BT/zipalign" -c -P 16 4 "$APK" > /dev/null && echo "zipalign (16 KB pages): OK"
+          ls -lh "$APK"
+
+      - name: Remove the temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/bejeweled2.keystore"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ env.APK }}
+          path: ${{ env.APK }}
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+  ios:
+    name: iOS
+    needs: prepare
+    if: needs.prepare.outputs.copy_from == ''
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      # The .NET iOS workload needs a recent Xcode; the project pins the iOS 26.0 bindings so any
+      # Xcode 26.x or later works.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install the iOS workload
+        run: dotnet workload install ios
+
+      # Unsigned: sideloading tools (AltStore, SideStore, Sideloadly, TrollStore) sign the app on install.
+      - name: Build the iOS tracker library
+        run: bash distribution/build-native-music.sh ios
+
+      - name: Build the unsigned IPA
+        run: bash distribution/build_ios.sh
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: iOS
+          path: dist/*
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+  release:
+    name: Publish pre-release
+    needs: [prepare, android, ios]
+    if: needs.prepare.outputs.release == 'prerelease'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - run: ls -lh dist
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: ${{ needs.prepare.outputs.tag }}
+          body: ${{ needs.prepare.outputs.notes }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          make_latest: false
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: dist/*
+
+  release-android:
+    name: Add Android to the release
+    needs: [prepare, android]
+    if: needs.prepare.outputs.release == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ARTIFACTS: '*-android.apk'
+    steps: &add-to-release
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: ${{ env.ARTIFACTS }}
+          merge-multiple: true
+
+      - name: Add the files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          NOTES: ${{ needs.prepare.outputs.notes }}
+        run: bash distribution/release_upload.sh dist/*
+
+  release-ios:
+    name: Add iOS to the release
+    needs: [prepare, ios]
+    if: needs.prepare.outputs.release == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ARTIFACTS: iOS
+    steps: *add-to-release
+
+  release-copy:
+    name: Add the pre-release's files to the release
+    needs: prepare
+    if: needs.prepare.outputs.copy_from != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FROM: ${{ needs.prepare.outputs.copy_from }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download ${{ needs.prepare.outputs.copy_from }}'s files
+        run: gh release download "$FROM" --dir dist
+
+      - name: Add them to the release
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+          NOTES: ${{ needs.prepare.outputs.notes }}
+        run: bash distribution/release_upload.sh dist/*
+

@@ -7,6 +7,9 @@ obj/
 *.user
 /app-icons
 /distribution/out/
+/dist/
+/site/
+__pycache__/
 .idea/
 /docs
 /tools
