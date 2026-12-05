@@ -45,7 +45,7 @@ case "$platform" in
       bin/libopenmpt.a
     mkdir -p .re/native-music/ios-arm64
     cp "$source_dir/bin/libopenmpt.a" .re/native-music/ios-arm64/
-    xcrun lipo -verify_arch arm64 .re/native-music/ios-arm64/libopenmpt.a
+    xcrun lipo .re/native-music/ios-arm64/libopenmpt.a -verify_arch arm64
     ;;
   *) echo 'Use android or ios' >&2; exit 2 ;;
 esac
