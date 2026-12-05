@@ -15,11 +15,9 @@
     <AndroidStoreUncompressedFileExtensions>.png;.jpg;.gif;.wav;.it</AndroidStoreUncompressedFileExtensions>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <RunAOTCompilation>false</RunAOTCompilation>
     <!-- Use managed JNI registration: generated LLVM callbacks left Activity
          n_onCreate unregistered on the tested .NET10/API36.1 runtime. -->
     <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
-    <PublishTrimmed>false</PublishTrimmed>
     <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == '' And Exists('C:\Program Files\Java\jdk-21')">C:\Program Files\Java\jdk-21</JavaSdkDirectory>
     <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == '' And Exists('$(LOCALAPPDATA)\Android\Sdk')">$(LOCALAPPDATA)\Android\Sdk</AndroidSdkDirectory>
     <AndroidKeyStore Condition="Exists('../.re/android-debug.keystore')">true</AndroidKeyStore>
@@ -28,6 +26,21 @@
     <AndroidSigningStorePass Condition="'$(AndroidKeyStore)' == 'true'">android</AndroidSigningStorePass>
     <AndroidSigningKeyPass Condition="'$(AndroidKeyStore)' == 'true'">android</AndroidSigningKeyPass>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <TrimmerRootAssembly Include="Bejeweled2" RootMode="All" />
+    <TrimmerRootAssembly Include="Bejeweled2Game" RootMode="All" />
+    <TrimmerRootAssembly Include="Bejeweled2.Core" RootMode="All" />
+    <TrimmerRootAssembly Include="SexyFramework" RootMode="All" />
+    <TrimmerRootAssembly Include="MonoGame.Framework" RootMode="All" />
+    <TrimmerRootAssembly Include="NVorbis" RootMode="All" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Android" Version="3.8.4.1" />
     <ProjectReference Include="../Bejeweled2/Bejeweled2.csproj" />
