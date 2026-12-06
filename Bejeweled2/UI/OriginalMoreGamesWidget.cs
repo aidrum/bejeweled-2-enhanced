@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 namespace Sexy;
 
 // MoreGamesDialog0x417dc, using original setup/transition/list logic. Files
-// come exclusively from packaged net_content, as in the sibling ports.
+// prefer a complete downloaded net_content snapshot, then the bundle.
 public sealed class OriginalMoreGamesWidget : OriginalInterfaceWidget,ButtonListener
 {
     private readonly OriginalFancyTextWidget text;
@@ -14,6 +14,7 @@ public sealed class OriginalMoreGamesWidget : OriginalInterfaceWidget,ButtonList
     private readonly NativeMoreGamesLayoutCalls layout;
     private readonly NativeMoreGamesTransitionCalls transitions;
     private string lexText="";
+    private MoreGamesCatalog? attemptedDownload;
 
     public OriginalMoreGamesWidget(OriginalInterfaceHost host):base(host)
     {
@@ -32,33 +33,43 @@ public sealed class OriginalMoreGamesWidget : OriginalInterfaceWidget,ButtonList
             (id,s,e)=>{if(id==0)text.FadeOut(s,e);else if(id==1)transition.Fade(s,e);else back.FadeOut(s,e);},SetTransitionDuration);
     }
     // LoadEmUp0x406a4 / AddRow0x401a4. iOS checks a downloaded directory,
-    // then falls back to its bundle. This host always uses the bundle path.
+    // then falls back to its bundle. Image creation remains on the game thread.
     private void LoadEmUp()
     {
-        var parser=new XMLParser();
+        attemptedDownload=app.MoreGames.Current;
+        if(attemptedDownload is {} downloaded&&LoadCatalog(downloaded))return;
+        byte[]? xml=ContentFS.ReadAllBytes("net_content/more_games.xml");
+        if(xml is not null)LoadCatalog(MoreGamesCatalog.Parse(xml));
+    }
+    private bool LoadCatalog(MoreGamesCatalog catalog)
+    {
+        var rows=new List<(Image Image,string Link)>();
         try
         {
-            if(!parser.OpenFile("net_content/more_games.xml"))return;
-            var element=new XMLElement();string accumulated="";
-            while(parser.NextElement(ref element))
+            foreach(var entry in catalog.Entries)
             {
-                if(element.mType==XMLElementType.TYPE_START)
-                {
-                    accumulated="";
-                    if(element.mValue=="entry" && element.mAttributes.TryGetValue("image",out string? imageName) &&
-                        element.mAttributes.TryGetValue("link",out string? link) && imageName.Length!=0 && link.Length!=0)
-                    {
-                        Image? image=app.GetImage("net_content/"+imageName,false);
-                        if(image is not null)list.AddRow(image,link);
-                    }
-                }
-                else if(element.mType==XMLElementType.TYPE_END)
-                {if(element.mValue=="lexText")lexText=accumulated;accumulated="";}
-                else if(element.mType==XMLElementType.TYPE_ELEMENT)accumulated+=element.mValue;
+                if(entry.IsThisGame)continue;
+                Image? image=catalog.Directory is {} directory?
+                    new Image(ImageFileLoader.LoadFile(GlobalStaticVars.g.GraphicsDevice,Path.Combine(directory,entry.Image))):
+                    app.GetImage("net_content/"+entry.Image,false);
+                if(image is null)throw new IOException("Missing More Games banner: "+entry.Image);
+                rows.Add((image,entry.Link));
             }
-            Console.WriteLine($"[more-games] loaded {list.Model.Rows.Count} packaged banners; text={lexText}");
+            list.ClearRows();foreach(var row in rows)list.AddRow(row.Image,row.Link);
+            lexText=catalog.Text;
+            Console.WriteLine($"[more-games] loaded {list.Model.Rows.Count} {(catalog.Directory is null?"packaged":"downloaded")} banners; text={lexText}");
+            return true;
         }
-        finally{parser.Dispose();}
+        catch(Exception error)when(error is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)
+        {
+            foreach(var row in rows)row.Image.Dispose();
+            System.Diagnostics.Debug.WriteLine("More Games images unavailable: "+error.Message);return false;
+        }
+    }
+    public void RefreshDownloadedContent()
+    {
+        if(ReferenceEquals(attemptedDownload,app.MoreGames.Current))return;
+        LoadEmUp();RefreshViewportLayout();MarkDirty();
     }
     private void Compose()
     {
@@ -98,6 +109,11 @@ public sealed class OriginalMoreGamesWidget : OriginalInterfaceWidget,ButtonList
     {
         public NativeMoreGamesList Model {get;}=new();
         private readonly List<Image> images=[];
+        public void ClearRows()
+        {
+            Model.Cancel();Model.Rows.Clear();foreach(var image in images)image.Dispose();images.Clear();
+            Resize(0,0,mWidth,0);
+        }
         public void AddRow(Image image,string link)
         {
             // Supplied banners now have twice the original pixel resolution.

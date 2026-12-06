@@ -38,6 +38,7 @@ public sealed partial class Bejeweled2App : SexyAppBase
     public CBoardBej3State? CurrentBlitzBoard=>blitzBoardScreen?.Board;
     public NativePlayerStatistics Profile {get;}
     public HostPreferences Preferences {get;}
+    public MoreGamesContent MoreGames {get;}
     public NativeBlitzAccount BlitzAccount {get;}
     public OfflineBlitzFeatures BlitzFeatures {get;}
     public NativeAppStatistics Statistics {get;}=new();
@@ -128,6 +129,7 @@ public sealed partial class Bejeweled2App : SexyAppBase
             foreach(var screen in screens)screen?.RefreshViewportLayout();
             viewportLayoutPending=false;
         }
+        if(interfaceState.OutstandingTransitions==0)(screens[14] as OriginalMoreGamesWidget)?.RefreshDownloadedContent();
         if(screens[2]?.mVisible==true)MenuBackdrop?.Update(Preferences.PcBackgrounds&&!keepGameMenuBackdrop&&
             secretCodes?.State is {Nausea:true,Backdrop:PcSecretBackdrop.Normal});
         secretCodes?.Update(screens[2]?.mVisible==true&&!IsBlitzArtwork);
@@ -154,6 +156,8 @@ public sealed partial class Bejeweled2App : SexyAppBase
     {
         this.inspectResources = inspectResources;
         Preferences=new(applicationStoragePath);Preferences.Load();
+        MoreGames=new(applicationStoragePath);
+        if(!inspectResources&&Environment.GetEnvironmentVariable("SEXY_DEBUG_SCRIPT") is null)_=MoreGames.StartAsync();
         if(Preferences.CheckForUpdates&&!inspectResources)_=updateChecker.StartAsync();
         profileStore=new(applicationStoragePath);Profile=NativePlayerStatistics.CreateNative(profileStore.Read());
         blitzCacheStore=new(applicationStoragePath);
@@ -585,6 +589,7 @@ public sealed partial class Bejeweled2App : SexyAppBase
     {
         if(disposed)return;disposed=true;
         updateChecker.Dispose();
+        MoreGames.Dispose();
         resourceLoading?.Dispose();resourceLoading=null;
         loadingScreen?.Dispose();loadingScreen=null;
         RemoveAllBoardAlerts();

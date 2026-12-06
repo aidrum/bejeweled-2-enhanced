@@ -95,6 +95,28 @@ namespace Sexy
             return result;
         }
 
+        /// <summary>Loads a downloaded image from app storage, outside the bundled Content source.</summary>
+        public static Texture2D LoadFile(GraphicsDevice theDevice, string thePath)
+        {
+            uint[] pixels = null;
+            int width = 0, height = 0;
+            if (PlatformDecoder != null)
+                pixels = PlatformDecoder(System.IO.File.ReadAllBytes(thePath), out width, out height);
+            if (pixels == null)
+            {
+                using (Stream stream = System.IO.File.OpenRead(thePath))
+                using (Texture2D texture = Texture2D.FromStream(theDevice, stream))
+                {
+                    width = texture.Width; height = texture.Height;
+                    pixels = new uint[width * height]; texture.GetData(pixels);
+                }
+            }
+            Premultiply(pixels);
+            Texture2D result = new Texture2D(theDevice, width, height, false, SurfaceFormat.Color);
+            result.SetData(pixels);
+            return result;
+        }
+
         /// <summary>
         /// Loads an atlas page and copies each entry's edge pixels one texel outward into the free gap
         /// around it. Filtering at an entry's edge then reads its own edge instead of the transparent
