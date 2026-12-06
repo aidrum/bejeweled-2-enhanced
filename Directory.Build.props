@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- Port release version, separate from the original iOS 1.5.2(126). -->
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
   <PropertyGroup>
     <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
