@@ -6,6 +6,7 @@ public sealed record BlitzGemDrawCalls(BlitzBoardDrawCalls Graphics,Func<uint,in
 {
     public Action<CPieceBej3State,float>? PhoenixPiece {get;init;}
     public Func<CPieceBej3State,bool>? VisiblePiece {get;init;}
+    public Action<CPieceBej3State,double>? StarGemArtwork {get;init;}
 }
 
 public sealed partial class CBoardBej3State
@@ -102,11 +103,16 @@ public sealed partial class CBoardBej3State
 
     // Complete star front0xab458. The initial flag3 test skips the ordinary
     // base entirely; this batch pass is the target's actual star drawing.
-    private void DrawStarGemNative(CPieceBej3State piece,double opacity,BlitzBoardDrawCalls c)
+    private void DrawStarGemNative(CPieceBej3State piece,double opacity,BlitzGemDrawCalls calls)
     {
+        var c=calls.Graphics;
         c.Colorize(true);c.Color(new(255,255,255,SignedDoubleWord(opacity*255d)));
-        c.Cel(c.ImageById(unchecked(0x2738+piece.Color)),unchecked(piece.Int(0x18)-5+SignedFloatWord(piece.X)),unchecked(piece.Int(0x1c)-5+SignedFloatWord(piece.Y)),piece.Int(0x570));
-        c.Cel(0x2f618c,unchecked(piece.Int(0x18)-20+SignedFloatWord(piece.X)),unchecked(piece.Int(0x1c)-20+SignedFloatWord(piece.Y)),piece.Int(0x574));
+        if(calls.StarGemArtwork is {} artwork)artwork(piece,opacity);
+        else
+        {
+            c.Cel(c.ImageById(unchecked(0x2738+piece.Color)),unchecked(piece.Int(0x18)-5+SignedFloatWord(piece.X)),unchecked(piece.Int(0x1c)-5+SignedFloatWord(piece.Y)),piece.Int(0x570));
+            c.Cel(0x2f618c,unchecked(piece.Int(0x18)-20+SignedFloatWord(piece.X)),unchecked(piece.Int(0x1c)-20+SignedFloatWord(piece.Y)),piece.Int(0x574));
+        }
         if(unchecked(Tick-piece.Int(0x578))>9)
         {piece.Int(0x570,piece.Int(0x570)==9?0:unchecked(piece.Int(0x570)+1));piece.Int(0x574,piece.Int(0x574)==10?0:unchecked(piece.Int(0x574)+1));piece.Int(0x578,Tick);}
         c.Colorize(false);

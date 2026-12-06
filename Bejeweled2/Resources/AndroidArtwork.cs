@@ -9,6 +9,9 @@ internal static class AndroidArtwork
 {
     private static readonly List<Image> owned=[];
     public static Image PuzzleButton {get;private set;}=null!;
+    public static Image BlitzStarCenter {get;private set;}=null!;
+    public static Image BlitzStarGlow {get;private set;}=null!;
+    public static Image BlitzStarSparkle {get;private set;}=null!;
     public static int LoadingTaskCount
     {get{using var json=JsonDocument.Parse(ContentFS.ReadAllBytes("images/android/AndroidArt.json"));return json.RootElement.GetProperty("pages").GetArrayLength();}}
     public static IEnumerable<float> LoadSteps()
@@ -25,6 +28,18 @@ internal static class AndroidArtwork
         {
             string name=sprite.GetProperty("name").GetString()!;
             var r=sprite.GetProperty("rect");var scale=sprite.GetProperty("scale");
+            if(name.StartsWith("BLITZ_HD_STAR_",StringComparison.Ordinal))
+            {
+                var image=new Image(pages[sprite.GetProperty("page").GetInt32()],r[0].GetInt32(),r[1].GetInt32(),r[2].GetInt32(),r[3].GetInt32())
+                    {TexelScaleX=scale[0].GetSingle(),TexelScaleY=scale[1].GetSingle()};
+                switch(name)
+                {
+                    case "BLITZ_HD_STAR_CENTER":BlitzStarCenter=image;break;
+                    case "BLITZ_HD_STAR_GLOW":BlitzStarGlow=image;break;
+                    case "BLITZ_HD_STAR_SPARKLE":BlitzStarSparkle=image;break;
+                }
+                continue;
+            }
             if(name=="IMAGE_PUZZLE_BUTTON")
             {
                 PuzzleButton=new Image(pages[sprite.GetProperty("page").GetInt32()],r[0].GetInt32(),r[1].GetInt32(),265,123)

@@ -43,12 +43,14 @@ public sealed class BlitzBoardRenderer(BlitzHudProcessState process)
     {
         var gems=new BlitzGemDrawCalls(BottomCalls(g,deferOverlay,board.Tick),key=>Res.NativeImages[key].mNumRows*Res.NativeImages[key].mNumCols,
             key=>{var image=Res.NativeImages[key];return new(image.mWidth/image.mNumCols,image.mHeight/image.mNumRows);},
-            (key,x,y)=>g.DrawImageF(Res.NativeImages[key],x,y),(key,x,y,angle)=>g.DrawImageRotated(Res.NativeImages[key],x,y,angle))
+            (key,x,y)=>g.DrawImageF(BlitzGemArtwork.Image(key),x,y),(key,x,y,angle)=>g.DrawImageRotated(BlitzGemArtwork.Image(key),x,y,angle))
             {PhoenixPiece=(piece,opacity)=>BlitzRareRenderer.DrawPiece(g,board,piece,opacity),
-                VisiblePiece=piece=>SpawningGemVisibility.Visible(board,piece)};
+                VisiblePiece=piece=>SpawningGemVisibility.Visible(board,piece),
+                StarGemArtwork=((Bejeweled2App)GlobalStaticVars.gSexyAppBase).Preferences.IosGraphics?null:
+                    (piece,opacity)=>((Bejeweled2App)GlobalStaticVars.gSexyAppBase).BlitzStarGems.Draw(g,board,piece,opacity)};
         return new(gems,fast=>g.mFastStretch=fast,
             (progress,warning)=>board.DrawProgressNative(progress,warning,gems.Graphics,fast=>g.mFastStretch=fast),
-            (key,x,y,r)=>g.DrawImageF(Res.NativeImages[key],x,y,new TRect(r.X,r.Y,r.Width,r.Height)),
+            (key,x,y,r)=>g.DrawImageF(BlitzGemArtwork.Image(key),x,y,new TRect(r.X,r.Y,r.Width,r.Height)),
             storm=>board.LightningStormData(storm).DrawNative(gems.Graphics.Color,
                 (a,b,c)=>g.DrawTriangle(new TriVertex(a.X,a.Y),new TriVertex(b.X,b.Y),new TriVertex(c.X,c.Y),g.mColor,g.mDrawMode)))
             {RareEffects=()=>BlitzRareRenderer.DrawBoard(g,board)};
@@ -63,18 +65,18 @@ public sealed class BlitzBoardRenderer(BlitzHudProcessState process)
         g.Translate,g.PushState,g.PopState,g.SetDrawMode,g.SetColorizeImages,
         color=>g.SetColor(new Color(color.R,color.G,color.B,color.A)),
         key=>g.SetFont(Font(key)),(key,text)=>Font(key).StringWidth(text),
-        g.DrawString,(key,x,y)=>g.DrawImage(Res.NativeImages[key],x,y),
+        g.DrawString,(key,x,y)=>g.DrawImage(BlitzGemArtwork.Image(key),x,y),
         (key,x,y,frame)=>
         {
             // Keep the native DrawHypergem call/counter mutations intact.
             // Only substitute its image submission at the graphics boundary.
             var app=(Bejeweled2App)GlobalStaticVars.gSexyAppBase;
             if(key==0x2f6194&&hypercubeTick is int tick&&app.Preferences.PcHypercube)
-                app.GemRenderer.PcHypercubes.Draw(g,x,y,40,tick,g.mColor,sourceFrame:frame);
-            else g.DrawImageCel(Res.NativeImages[key],x,y,frame);
+                app.GemRenderer.PcHypercubes.Draw(g,x,y,40,tick,g.mColor,sourceFrame:frame,artwork:BlitzGemArtwork.Image(key));
+            else g.DrawImageCel(BlitzGemArtwork.Image(key),x,y,frame);
         },
-        (key,x,y,r)=>g.DrawImage(Res.NativeImages[key],x,y,new TRect(r.X,r.Y,r.Width,r.Height)),
-        (key,x,y,w,h)=>g.DrawImage(Res.NativeImages[key],x,y,w,h),
+        (key,x,y,r)=>g.DrawImage(BlitzGemArtwork.Image(key),x,y,new TRect(r.X,r.Y,r.Width,r.Height)),
+        (key,x,y,w,h)=>g.DrawImage(BlitzGemArtwork.Image(key),x,y,w,h),
         r=>g.SetClipRect(CanvasRect(r)),r=>g.FillRect(CanvasRect(r)),deferOverlay,
         key=>new(Res.NativeImages[key].mWidth,Res.NativeImages[key].mHeight),NativeAtlasImageIds.Global,new(255,255,255,255));
 

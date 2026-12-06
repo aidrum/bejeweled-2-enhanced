@@ -10,9 +10,9 @@ public sealed class PcHypercubeRenderer
     private readonly TriVertex[,] triangles=new TriVertex[72,3];
     private int lastTick=int.MinValue;
     private float lastStrength;
-    public void Draw(Graphics g,float x,float y,float size,int tick,Color color,float strength=1,int? sourceFrame=null)
+    public void Draw(Graphics g,float x,float y,float size,int tick,Color color,float strength=1,int? sourceFrame=null,Image? artwork=null)
     {
-        var atlas=Res.IMAGE_WILDCARD_DESTROYER;
+        var atlas=artwork??Res.IMAGE_WILDCARD_DESTROYER;
         if(tick!=lastTick||strength!=lastStrength){animation.Update(tick,strength);lastTick=tick;lastStrength=strength;}
         int frame=sourceFrame??(tick/6)%(atlas.mNumCols*atlas.mNumRows),n=0;
         var source=atlas.GetCelRect(frame);

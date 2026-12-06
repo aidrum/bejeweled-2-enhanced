@@ -25,7 +25,7 @@ public sealed partial class CBoardBej3State
             if(swap.Second is {} after&&swap.FirstCurve.GetOutVal()>Math.PI)DrawPieceNative(after,calls,1f-scale);
         }
         float opacity=Float(0x1b4)*Float(0x1b8);
-        for(int i=0;i<GemBatch.Count;i++)if(GemBatch[i].IsFlagSet(3)&&calls.VisiblePiece?.Invoke(GemBatch[i])!=false)DrawStarGemNative(GemBatch[i],opacity,c);
+        for(int i=0;i<GemBatch.Count;i++)if(GemBatch[i].IsFlagSet(3)&&calls.VisiblePiece?.Invoke(GemBatch[i])!=false)DrawStarGemNative(GemBatch[i],opacity,calls);
         for(int i=0;i<MultiFontGemBatch.Count;i++)DrawMultiplierGemNative(MultiFontGemBatch[i],opacity,c);
         c.Colorize(true);double hide=CurveAt(0x1390).GetOutVal();
         c.Color(new(255,255,255,SignedFloatWord((float)((double)opacity*(1d-hide))*255f)));

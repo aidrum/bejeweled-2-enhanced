@@ -142,7 +142,12 @@ public sealed class OriginalBlitzBoardScreen : OriginalInterfaceWidget,ButtonLis
     public override void SetDisabled(bool disabled){base.SetDisabled(disabled);if(Board is {} b)b.Byte(0x4a,disabled?(byte)1:(byte)0);}
     public override void SetVisible(bool visible){base.SetVisible(visible);if(Board is {} b)b.Byte(0x48,visible?(byte)1:(byte)0);}
     public override void Update(){UpdateFrameworkWidget();UpdateSession();MarkDirty();}
-    public void UpdateSession(){Session.Update(BlitzProcessState.Process,app.Profile,ui);app.UpdateBlitzMusic();}
+    public void UpdateSession()
+    {
+        int tick=Board.Tick;Session.Update(BlitzProcessState.Process,app.Profile,ui);
+        app.BlitzStarGems.Update(Board,Board.Byte(0x1078)==0?Math.Clamp(unchecked(Board.Tick-tick),0,32):0);
+        app.UpdateBlitzMusic();
+    }
     public override void Draw(Graphics g)=>renderer.Draw(g,Session,DeferOverlay,context=>app.Viewport.DrawBackground(context,CurrentBackdrop));
     public override void MouseDown(int x,int y,int clicks){if(!mDisabled)Session.MouseDown(x,y,app.Preferences.SmartSelection);}
     public override void MouseDrag(int x,int y){if(!mDisabled)Session.MouseDrag(x,y);}
@@ -182,7 +187,7 @@ public sealed class OriginalBlitzBoardScreen : OriginalInterfaceWidget,ButtonLis
         {base.Resize(x,y,width,height);var p=owner.effects.Storage;p.Int(0x24,x);p.Int(0x28,y);p.Int(0x2c,width);p.Int(0x30,height);mClip=false;mMouseVisible=false;}
         public override void Update()=>owner.Session.UpdateEffects(owner.effects,DestroyImage);
         private BlitzEffectDrawCalls Calls(Graphics g)=>new(g.Translate,g.SetDrawMode,g.SetColorizeImages,
-            color=>g.SetColor(new Color(color.R,color.G,color.B,color.A)),(key,x,y,frame)=>g.DrawImageCel(Res.NativeImages[key],x,y,frame),DeferOverlay);
+            color=>g.SetColor(new Color(color.R,color.G,color.B,color.A)),(key,x,y,frame)=>g.DrawImageCel(BlitzGemArtwork.Image(key),x,y,frame),DeferOverlay);
         public override void Draw(Graphics g)=>owner.effects.DrawNative(mWidgetManager is not null,Calls(g));
         public override void DrawOverlay(Graphics g)=>owner.effects.DrawOverlayNative(Calls(g));
     }

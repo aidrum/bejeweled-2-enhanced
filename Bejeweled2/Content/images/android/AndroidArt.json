@@ -1847,6 +1847,72 @@
         "tableOffset": "0x268e2f",
         "score": 196
       }
+    },
+    {
+      "name": "BLITZ_HD_STAR_CENTER",
+      "page": 1,
+      "rect": [
+        721,
+        130,
+        160,
+        160
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "source": {
+        "reference": "BejeweledPlus.Desktop.zip/Content/images/960/help/stargem_help/1_star_glow.xnb",
+        "sourceSize": [
+          160,
+          160
+        ],
+        "sha256": "e131e933d958f1b1a2e78f2c5d20c5f811b6eb3a211d5d2fb3125eb3d2dde7c2"
+      }
+    },
+    {
+      "name": "BLITZ_HD_STAR_GLOW",
+      "page": 1,
+      "rect": [
+        438,
+        294,
+        80,
+        40
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "source": {
+        "reference": "BejeweledPlus.Desktop.zip/Content/images/960/help/stargem_help/2_coronaglow.xnb",
+        "sourceSize": [
+          80,
+          40
+        ],
+        "sha256": "ade09766b61fe52698f6793a9de8dfdb35497441bad7dd28c1fa05d43b1e09ce"
+      }
+    },
+    {
+      "name": "BLITZ_HD_STAR_SPARKLE",
+      "page": 1,
+      "rect": [
+        2,
+        285,
+        80,
+        80
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "source": {
+        "reference": "BejeweledPlus.Desktop.zip/Content/images/960/help/butterfly_help/0_small_blur_star.xnb",
+        "sourceSize": [
+          80,
+          80
+        ],
+        "sha256": "933bd51d0224e78ecdb93b37108189c8c95e3cdbb7b88ac5bf6cbbad7fa1f5c0"
+      }
     }
   ],
   "backgrounds": [
@@ -2088,7 +2154,7 @@
   "exclusions": [
     "fonts",
     "audio",
-    "Blitz",
+    "Blitz UI",
     "IMAGE_GAME_OVER"
   ]
 }

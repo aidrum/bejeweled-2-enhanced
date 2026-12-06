@@ -74,6 +74,7 @@ public sealed partial class Bejeweled2App : SexyAppBase
     {if(mMusicEnabled==enabled)return;mMusicEnabled=enabled;mMusicInterface.Enable(enabled);}
     public OriginalGameSaveStore Saves {get;}
     public BoardGemRenderer GemRenderer {get;}=new();
+    public BlitzStarGemRenderer BlitzStarGems {get;}=new();
     public OriginalBackdropImages BackdropImages {get;}=new();
     public PcMenuBackdrop? MenuBackdrop {get;private set;}
     public OriginalBackdropLease? RetainMenuBackdrop(bool landscape)

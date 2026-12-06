@@ -24,9 +24,9 @@ internal static class BlitzRareRenderer
         if(!rare.Drops.PhoenixPieces.TryGetValue(piece.Id,out var animation))animation=new();
         float x=piece.X+piece.Int(0x18),y=piece.Y+piece.Int(0x1c),crossfade=animation.Crossfade;
         g.PushState();g.SetDrawMode(0);Tint(g,1);g.DrawImage(Rare("PRISM_GLOW"),(int)(x-5f),(int)(y-5f));
-        Tint(g,(1f-crossfade)*opacity);g.DrawImageCel(Res.IMAGE_GEM1,(int)x,(int)y,0);
-        Tint(g,crossfade*.75f*opacity);g.DrawImageCel(Res.NativeImages[NativeAtlasImageIds.Global(0x272a+animation.ColorFrame)],(int)x,(int)y,0);
-        Tint(g,(1f-crossfade)*.5f*opacity);g.DrawImageCel(Res.IMAGE_GEM6,(int)x,(int)y,0);
+        Tint(g,(1f-crossfade)*opacity);g.DrawImageCel(BlitzGemArtwork.Image(0x2f6190),(int)x,(int)y,0);
+        Tint(g,crossfade*.75f*opacity);g.DrawImageCel(BlitzGemArtwork.Image(NativeAtlasImageIds.Global(0x272a+animation.ColorFrame)),(int)x,(int)y,0);
+        Tint(g,(1f-crossfade)*.5f*opacity);g.DrawImageCel(BlitzGemArtwork.Image(0x2f61cc),(int)x,(int)y,0);
         Tint(g,opacity,255,255,0);g.SetDrawMode(1);
         Sprite(g,Res.IMAGE_STAR_FRONT,x+piece.Float(0x544)+20f,y+piece.Float(0x548)+20f,1,1,.785395f,animation.EffectFrame);
         g.PopState();
